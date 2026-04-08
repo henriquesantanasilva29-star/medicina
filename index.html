@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Medicina FST — ADP1 2026.1</title>
+<meta name="description" content="App de Estudo para ADP1 Medicina FST 2026.1 | 7 matérias, questões referenciadas, Tutor IA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>body{margin:0;background:#050508;overflow-x:hidden;-webkit-font-smoothing:antialiased}</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useCallback, useRef, useEffect } = React;
+
+
+const T = { bg:"#050508",c1:"#0c0c12",c2:"#111118",c3:"#16161f",hover:"#1a1a25",accent:"#0ea5e9",green:"#10b981",red:"#f43f5e",amber:"#f59e0b",purple:"#a78bfa",txt:"#e8ecf4",sec:"#8892a4",dim:"#4a5568",brd:"#1a1d2e",brd2:"#252a3a",r:14,rs:10,rx:6 };
+const SUBS=[{id:"anato",n:"Anatofisiologia",ic:"🦴",c:"#f43f5e",tag:"ANATO"},{id:"bioq",n:"Bioquímica",ic:"⚗️",c:"#3b82f6",tag:"BIOQ"},{id:"histo",n:"Histologia",ic:"🔬",c:"#a855f7",tag:"HISTO"},{id:"embrio",n:"Embriologia",ic:"🧬",c:"#f97316",tag:"EMBRIO"},{id:"semio",n:"Semiologia",ic:"🩺",c:"#14b8a6",tag:"SEMIO"},{id:"antro",n:"Antropologia",ic:"🧪",c:"#ec4899",tag:"ANTRO"},{id:"hist",n:"Hist. Medicina",ic:"🏛️",c:"#eab308",tag:"HIST"}];
+
+// ══════════════════════════════════════════════════════════
+// EXPANDED STUDY CONTENT — Full mini-chapters from 108p transcriptions
+// ══════════════════════════════════════════════════════════
+const LESSONS={
+anato:[
+{title:"Posição Anatômica, Planos, Eixos e Terminologia",date:"20/02/2026",ref:"Slide: APRESENTACAO_DA_AULA 1.pptx | Tortora — Princípios de Anatomia",sections:[
+{h:"O que é Anatomia e Fisiologia?",b:"A ANATOMIA estuda a estrutura, localização e arquitetura dos órgãos no corpo humano. A palavra vem do grego: 'ana' (em partes) + 'tome' (cortado) — literalmente 'cortar em partes'. Surgiu nos séculos XVI-XVIII com dissecação pública de cadáveres.\n\nA FISIOLOGIA estuda o funcionamento dos órgãos — se eles realizam a função para a qual foram destinados.\n\nA disciplina de ANATOMOFISIOLOGIA conecta as duas: primeiro identifica o NORMAL para depois detectar alterações patológicas. Quando o equilíbrio interno se quebra (perda da homeostase), surgem as doenças."},
+{h:"Posição Anatômica Padrão",b:"TODA descrição anatômica parte de uma posição de referência universal:\n\n→ Olhar para frente (face paralela ao horizonte)\n→ Membros superiores estendidos ao longo do tronco\n→ Palmas das mãos viradas para FRENTE (anterior)\n→ Membros inferiores unidos\n→ Pontas dos pés apontando para frente\n\nPor que isso importa? Sem um padrão, 'direita' e 'esquerda' seriam ambíguos. Na posição anatômica, o polegar fica LATERAL (longe do meio) e o mindinho fica MEDIAL (perto do meio)."},
+{h:"Divisão do Corpo Humano",b:"CABEÇA: crânio (proteção do encéfalo) + face (sentidos)\nPESCOÇO: conecta cabeça ao tronco\nTRONCO: tórax (coração/pulmões) + abdômen (digestório) + pelve (reprodutor/urinário)\nMEMBROS SUPERIORES: ombro → braço → antebraço → punho → mão\nMEMBROS INFERIORES: quadril → coxa → perna → pé\n\n⚠️ CUIDADO com a linguagem popular: 'perna' anatomicamente é só do joelho ao tornozelo, NÃO o membro inteiro!"},
+{h:"Planos de Secção — Os 3 Cortes Imaginários",b:"Imagine que você pode fatiar o corpo com lâminas imaginárias:\n\n1️⃣ SAGITAL MEDIANO\n→ Corta o corpo em metade DIREITA e ESQUERDA\n→ Como abrir um livro pelo meio\n→ Passa pela linha média do crânio até o períneo\n\n2️⃣ CORONAL / FRONTAL\n→ Corta em ANTERIOR (frente) e POSTERIOR (costas)\n→ Como uma cortina dividindo frente e fundo\n\n3️⃣ TRANSVERSAL / HORIZONTAL\n→ Corta em SUPERIOR (cima) e INFERIOR (baixo)\n→ Como fatiar pão — cada fatia mostra uma 'vista de cima'\n\n⚠️ Na Lista de Anatofisio (Q1), a resposta é C — sagital mediano."},
+{h:"Planos de Delimitação — Os 6 Limites do Corpo",b:"Imagine o corpo dentro de uma caixa (paralelepípedo). As paredes dessa caixa são os planos de delimitação:\n\n→ VENTRAL / ANTERIOR: parede da frente (ventre)\n→ DORSAL / POSTERIOR: parede das costas\n→ CRANIAL / SUPERIOR: topo (cabeça)\n→ CAUDAL / INFERIOR / PODÁLICO: base (pés)\n→ LATERAIS: paredes dos lados (direito e esquerdo)\n\n⚠️ Podálico = pés (do latim 'podos'). Cefálico = cabeça. Na Lista Q3, plano posterior é tangente ao DORSO."},
+{h:"Eixos — Linhas para Movimentos",b:"Os eixos são linhas imaginárias em torno das quais o corpo se move:\n\nEIXO LATERAL (transversal)\n→ Movimento: FLEXÃO / EXTENSÃO\n→ Plano: Sagital\n→ Ex: dobrar e esticar o cotovelo\n\nEIXO ÂNTERO-POSTERIOR (sagital)\n→ Movimento: ABDUÇÃO / ADUÇÃO\n→ Plano: Frontal\n→ Ex: abrir e fechar os braços para os lados\n\nEIXO LONGITUDINAL (vertical)\n→ Movimento: ROTAÇÃO medial/lateral\n→ Plano: Transversal\n→ Ex: girar a cabeça dizendo 'não'\n\nDica: cada eixo é PERPENDICULAR ao seu plano."},
+{h:"Terminologia Anatômica Completa",b:"TERMOS DE POSIÇÃO:\n→ Medial = perto do plano mediano (meio)\n→ Lateral = longe do plano mediano\n→ Proximal = perto da raiz do membro (ombro)\n→ Distal = longe da raiz (mão)\n→ Superficial = perto da pele\n→ Profundo = longe da pele\n→ Intermédio = entre DUAS estruturas (coração entre esterno e coluna)\n→ Médio = entre uma lateral e uma medial\n\nTERMOS DE POSIÇÃO DEITADO (decúbitos):\n→ Dorsal: peito para cima\n→ Ventral: peito para baixo\n→ Lateral D/E: de lado\n\nABREVIATURAS:\n→ A. = artéria | V. = veia | L. = ligamento | M. = músculo | N. = nervo\n\nNOMENCLATURA dos termos segue critérios: forma (trapézio), posição (nervo mediano), trajeto (artéria circunflexa), conexão (ligamento sacro-ilíaco), relação com ossos (artéria femoral), função (músculo levantador), ou MISTO (flexor superficial dos dedos)."},
+{h:"Níveis de Organização do Corpo",b:"Do mais simples ao mais complexo — 6 NÍVEIS:\n\n1. QUÍMICO → átomos e moléculas (ex: DNA, proteínas)\n2. CELULAR → células (ex: célula muscular lisa)\n3. TECIDUAL → tecidos (ex: tecido muscular liso)\n4. ORGÂNICO → órgãos (ex: estômago)\n5. SISTÊMICO → sistemas (ex: sistema digestório)\n6. ORGANISMO → o indivíduo completo\n\nSISTEMAS: esquelético (ossos), articular, muscular, nervoso, integumentar (pele), cardiovascular, digestório, respiratório, urinário, endócrino, reprodutor.\n\nEspecialidades derivadas: osteologia (ossos), artrologia (articulações), miologia (músculos), neurologia, dermatologia, angiologia (cardiovascular), gastroenterologia."},
+]},
+{title:"Homeostase — Feedback Negativo e Positivo",date:"25/02 e 27/02/2026",ref:"Tortora p.40 — Sistema de Retroalimentação | ⚠️ Atividade em sala (4 grupos)",sections:[
+{h:"O que é Homeostase?",b:"HOMEOSTASE = capacidade do corpo de manter o equilíbrio interno constante, detectando alterações fora do normal e ativando mecanismos para normalizá-las.\n\nExemplo simples: se você come muito açúcar, o corpo detecta o excesso e libera insulina para absorver. Se você corre, a frequência cardíaca sobe, e depois o cérebro manda reduzir.\n\nO corpo ARMAZENA o que não consome imediatamente (açúcar vira glicogênio, excesso vira gordura). A homeostase tenta resolver desequilíbrios, mas falha em casos crônicos como diabetes.\n\n⚠️ Quebra da homeostase = surgimento de doenças."},
+{h:"Feedback Negativo — O Mais Comum (90%)",b:"A resposta vai na direção OPOSTA ao estímulo. Funciona como um TERMOSTATO:\n\n🌡️ TERMORREGULAÇÃO:\n→ Temperatura sobe (exercício, 38°C)\n→ Corpo ativa SUOR para resfriar\n→ Temperatura volta a 35-37,2°C\n→ No frio: corpo TREME (calor muscular) e eriça PELOS (retém calor)\n\n🩸 CONTROLE GLICÊMICO:\n→ Glicemia sobe (comeu muito doce, 300 mg/dL)\n→ Pâncreas libera INSULINA\n→ Insulina transporta glicose para as células\n→ Glicemia volta ao normal (≤100 mg/dL em jejum)\n→ A insulina é como 'pisar no freio' ao ver um obstáculo\n\n💓 PRESSÃO ARTERIAL:\n→ Hipertensão ativa sistema renina-angiotensina nos rins\n→ Mecanismos tentam baixar a pressão\n→ Nova norma: <11/7 ou 11/8 mmHg\n\nRegra: o negativo é IMEDIATISTA — age e normaliza rápido."},
+{h:"Feedback Positivo — Pontual e Direcionado",b:"A resposta vai na MESMA DIREÇÃO do estímulo — ACELERA o processo até que um OBJETIVO FINAL seja atingido.\n\n👶 PARTO:\n→ Contrações uterinas → libera ocitocina\n→ Ocitocina → MAIS contrações → MAIS ocitocina\n→ Ciclo se intensifica até o bebê ser EXPULSO pelo canal vaginal\n→ Depois que nasce = PARA\n\n🩸 COAGULAÇÃO:\n→ Ferimento causa sangramento\n→ Receptores detectam → cérebro envia plaquetas\n→ Primeira camada de plaquetas não é suficiente → manda MAIS\n→ Camadas se acumulam → COÁGULO formado → sangue ESTANCA\n\n🍼 AMAMENTAÇÃO:\n→ Bebê suga → libera ocitocina\n→ Ocitocina aumenta produção de leite\n→ Primeiro leite mais aquoso (hidratação), depois proteico\n→ Enquanto houver sucção, há produção\n\n💓 EXERCÍCIO:\n→ Frequência cardíaca AUMENTA para suprir oxigênio\n→ Reforça até o fim da atividade\n\nRegra: o positivo é DEMORADO — cessa só após completar o objetivo."},
+{h:"Compartimentos Corporais",b:"O corpo é ~60% ÁGUA, distribuída em:\n\n→ LIC (Líquido Intracelular) = 40% do peso (DENTRO das células)\n→ LEC (Líquido Extracelular) = 20% (plasma + intersticial)\n→ Separados pela membrana plasmática (permeabilidade seletiva)\n\nDISTRIBUIÇÃO DE ÍONS:\n→ DENTRO da célula (LIC): mais K⁺ e fosfato (energia ATP)\n→ FORA da célula (LEC): mais Na⁺\n\nExames sanguíneos dosam o EXTRACELULAR:\n→ Glicemia alta = diabetes\n→ Hipercalemia (K⁺ alto) = problema renal?\n→ Hiperproteinemia = investigar"},
+{h:"Comunicação Celular — 4 Tipos",b:"As células se comunicam por sinais químicos (encaixe chave-fechadura) ou elétricos:\n\n1️⃣ AUTÓCRINA\n→ Célula produz e recebe o PRÓPRIO sinal\n→ Ex: hipófise usa informação para si mesma\n\n2️⃣ PARÁCRINA\n→ Secreta para células ADJACENTES próximas\n→ Ex: hipotálamo repassa sinal para hipófise\n\n3️⃣ ENDÓCRINA\n→ Glândulas liberam HORMÔNIOS na corrente sanguínea para alvos DISTANTES\n→ Ex: cérebro → ovários na puberdade (produzindo estrogênio/progesterona)\n\n4️⃣ SINÁPTICA\n→ Neurônios liberam NEUROTRANSMISSORES na sinapse\n→ Ex: acetilcolina na junção neuromuscular\n\nMedicamentos mimetizam esse sistema: encaixam em receptores específicos (farmacodinâmica). Mas uso excessivo causa resistência (ex: antibióticos amplos criam hábito bacteriano)."},
+{h:"⚠️ Informações sobre a Prova (direto do professor)",b:"→ Prova Metabolismo (Anatomia/Fisiologia + Histologia/Bioquímica)\n→ 14 questões: maioria objetiva, 3 discursivas\n→ 1 discursiva Anat/Fisio, 1 Bioquímica mista, 1 CASO CLÍNICO integrando 4 disciplinas\n→ Foco: sistema esquelético (ex: ossos afetados em fratura do joelho por atropelamento)\n→ Base: slides + literatura (Tortora — Princípios de Anatomia e Fisiologia)\n→ SEM tratamentos clínicos\n→ Casos clínicos exemplificam: tireoide (anatomia + fisiologia/hormônios + histologia)\n\nFonte: Aula 25/02, transcrição p.6"},
+]},
+{title:"Tecido Ósseo — Matriz, Células e Ossificação",date:"04/03/2026",ref:"Slides: Osteologia.pdf | Acidentes Ósseos.pptx | Resumo ossos.pdf",sections:[
+{h:"Composição da Matriz Óssea",b:"O osso NÃO é uma estrutura morta — é tecido VIVO em constante renovação.\n\nPARTE INORGÂNICA (~70%):\n→ Cristais de HIDROXIAPATITA (cálcio + fosfato de cálcio)\n→ Magnésio, bicarbonato\n→ Confere RIGIDEZ ao osso\n\nPARTE ORGÂNICA (~30%):\n→ COLÁGENO TIPO I (principal — 90% da parte orgânica)\n→ Proteoglicanos, glicosaminoglicanos\n→ Osteoleptina (facilita entrada de cálcio)\n→ Osteocalcina (estimula osteoblastos)\n→ Sintetizada pelos OSTEOBLASTOS\n→ Confere FLEXIBILIDADE ao osso\n\nEQUILÍBRIO É ESSENCIAL:\n→ Excesso de orgânica sem minerais = osso MOLE como cartilagem\n→ Minerais sem colágeno = osso QUEBRADIÇO como giz\n\n⚠️ OSTEOIDE = matriz recém-formada (só orgânica, sem minerais ainda). Após deposição de fosfato de cálcio = CALCIFICADA."},
+{h:"Osteogênese Imperfeita — 'Ossos de Vidro'",b:"Doença GENÉTICA que afeta bebês desde o útero e persiste na vida adulta.\n\nCAUSA: defeito na formação de COLÁGENO TIPO I\n→ Ossos mantêm rigidez e formato (parte mineral OK)\n→ Mas PERDEM flexibilidade (sem colágeno = sem amortecimento)\n→ Resultado: quebram com trauma MÍNIMO, inclusive no útero\n→ Apelido: 'doença dos ossos de vidro'\n\nOssos crescem normalmente, mas continuam frágeis porque não depositam colágeno adequadamente.\n\n⚠️ Diferença: Colágeno tipo I = OSSO (mais espesso, elástico) vs Colágeno tipo II = CARTILAGEM. O professor esclareceu isso especificamente em aula."},
+{h:"Células Ósseas — As 3 Protagonistas",b:"🔨 OSTEOBLASTOS ('blasto' = jovem, ativo)\n→ Origem: células mesenquimais/fibroblastos\n→ Localização: PERIFERIA do osso (como epitélio falso)\n→ Função: SINTETIZAM parte orgânica (colágeno I, proteoglicanos, GAGs)\n→ DEPOSITAM minerais iniciais\n→ Predominam em formação e regeneração óssea\n→ Concentram fosfato de cálcio para calcificação\n\n🔧 OSTEÓCITOS (maduros, zeladores)\n→ São osteoblastos que foram 'engolfados' pela matriz que produziram\n→ Ficam DENTRO de LACUNAS (1 célula por lacuna)\n→ Função: MANTÊM a matriz existente, repõem proteínas\n→ Conectados por CANALÍCULOS (tunelzinhos com junções comunicantes)\n→ Trocam nutrientes/íons entre si e com capilares\n→ Compensam a difusão limitada na matriz calcificada\n\n💥 OSTEOCLASTOS (gigantes, demolidores)\n→ Origem: MACRÓFAGOS (linhagem hematopoética) — sistema imune!\n→ Características: gigantes, MULTINUCLEADOS, ricos em Golgi e RE\n→ Função: REABSORVEM/degradam matriz mineralizada\n→ Ficam nas LACUNAS DE HOWSHIP (Rauchfuss)\n→ Participam de: remodelação, liberação de Ca para homeostase, reparo de fraturas, crescimento\n\nCÉLULAS PROGENITORAS:\n→ Derivam de mesenquimais → diferenciam em osteoblastos\n→ Osteoclastos vêm de linhagem DIFERENTE (macrófagos)"},
+{h:"Remodelação Óssea — O Ciclo Eterno",b:"A remodelação é CONTÍNUA e COORDENADA — acontece a VIDA TODA, mesmo em ossos aparentemente estáveis.\n\nCOMO FUNCIONA:\n1. Osteoclastos REABSORVEM osso velho\n   → Digestão da parte orgânica\n   → Dissolução dos cristais minerais\n   → Liberam cálcio e fosfato para o sangue\n\n2. Osteoblastos FORMAM osso novo\n   → Sintetizam novo osteoide\n   → Mineralizam com hidroxiapatita\n   → Osso renovado e resistente\n\nPOR QUE É NECESSÁRIO?\n→ Manter resistência mecânica\n→ Homeostase de cálcio (o osso é o 'banco' de Ca do corpo)\n→ Reparo de microfissuras invisíveis do dia a dia\n\n⚠️ Sem osteoclastos funcionais: osso acumula velho+novo → denso mas inadequado → prejudica crescimento\n⚠️ Os dois trabalham JUNTOS: clastos degradam, blastos sintetizam. Como reformar uma casa: demole parede velha, constrói nova."},
+{h:"Ossificação — Como o Osso se Forma",b:"Origem: MESODERMA → mesenquimais multipotentes → osteoblastos/condroblastos\n\n1️⃣ OSSIFICAÇÃO INTRAMEMBRANOSA (direta)\n→ Mesenquimal → osteoblasto → osteoide → mineralização → osteócitos\n→ SEM cartilagem prévia\n→ Forma osso PRIMÁRIO que depois é substituído por SECUNDÁRIO (lamelar)\n→ Onde: CRÂNIO e OSSOS CHATOS\n→ Pense: o crânio do bebê (fontanelas/moleiras) ossifica direto\n\n2️⃣ OSSIFICAÇÃO ENDOCONDRAL (indireta)\n→ Primeiro forma um MOLDE DE CARTILAGEM\n→ Pericôndrio → periósteo\n→ Condrócitos proliferam/mineralizam → morrem por avascularidade\n→ Vasos sanguíneos INVADEM → osteoclastos/osteoblastos substituem por osso\n→ Crescimento longitudinal na diáfise\n→ Cartilagem residual permanece nas epífises (amortecimento)\n→ Onde: OSSOS LONGOS (fêmur, úmero, tíbia)\n\nTIPOS DE OSSO (macro):\n→ COMPACTO: denso, sem cavidades, diáfise de ossos longos\n  Sistema de HAVERS: lamelas concêntricas ao redor de canais vasculares/nervosos\n→ ESPONJOSO: trabéculas irregulares, cavidades, epífises\n  Reduz peso sem perder resistência\n\nTIPOS DE OSSO (micro):\n→ PRIMÁRIO (imaturo): fibras desorganizadas, mais osteócitos, fetal\n→ SECUNDÁRIO (maduro): lamelar, fibras paralelas/concêntricas, substitui o primário"},
+]},
+{title:"Genética — Heranças Autossômicas, Ligadas ao X e Aneuploidias",date:"13/03/2026",ref:"⚠️ Professor: 'Não cobra Punnett em prova, foco compreensão dos padrões'",sections:[
+{h:"Conceitos Fundamentais",b:"CROMOSSOMOS:\n→ 22 pares AUTOSSÔMICOS (homólogos) — informações para proteínas, fenótipo, doenças\n→ 1 par SEXUAL (XX mulher, XY homem — não homólogos) — determinação de sexo via gene SRY\n\nGENÓTIPO = conjunto de genes alélicos herdados dos pais (IMUTÁVEL)\n→ Cirurgia no nariz muda a aparência, não os genes\n\nFENÓTIPO = expressão OBSERVÁVEL (influenciada pelo ambiente)\n\nLOCUS GÊNICO = posição específica no cromossomo onde genes do pai e da mãe se combinam\n→ Homozigoto dominante (AA), recessivo (aa) ou heterozigoto (Aa)\n→ Ex: miopia é dominante — manifesta em AA ou Aa"},
+{h:"Heranças Autossômicas",b:"DOMINANTES (basta 1 alelo para manifestar):\n→ Acondroplasia (nanismo desproporcional)\n→ Hidrocefalia\n→ Neurofibromatose\n\nRECESSIVAS (precisa de 2 alelos = homozigoto aa):\n→ Fibrose cística\n→ Anemia falciforme\n→ Fenilcetonúria\n\nPROBABILIDADES:\n→ Pais doentes recessivos (aa × aa) = 100% filhos doentes\n→ Pais portadores (Aa × Aa) = 25% doentes, 50% portadores, 25% normais\n→ Ex: anemia falciforme requer homozigose recessiva\n\n⚠️ NÃO alteram número de cromossomos (permanece 46)"},
+{h:"Heranças Ligadas ao Sexo",b:"LIGADAS AO X RECESSIVAS:\n→ Afetam mais HOMENS — eles só têm 1 X: se tiver o alelo, manifesta\n→ Mulheres podem ser PORTADORAS (Aa assintomáticas) ou doentes (aa homozigotas)\n→ Exemplos: HEMOFILIA (falta fator de coagulação), DALTONISMO\n\nCRUZAMENTOS IMPORTANTES:\n→ Homem hemofílico (X^h Y) × mulher normal (X^H X^H):\n  100% FILHAS portadoras, 100% FILHOS normais (0% hemofílicos)\n→ Mulher portadora (X^H X^h) × homem normal (X^H Y):\n  25% filhas normais, 25% filhas portadoras, 25% filhos normais, 25% filhos hemofílicos\n\nLIGADAS AO X DOMINANTES (raras):\n→ Ex: Síndrome de Rett (alterações neurológicas)\n\nINFLUENCIADAS PELO SEXO:\n→ Calvície: gene no X, expressão maior em homens por TESTOSTERONA\n\nRESTRITAS AO Y:\n→ Hipertricose auricular (pelos na orelha) — pai → filhos homens\n→ Poucas genes, baixo impacto clínico\n→ SRY é o principal gene do Y"},
+{h:"Aneuploidias — Alterações Numéricas",b:"MUTAÇÕES podem alterar ESTRUTURA (deleção, duplicação) ou NÚMERO de cromossomos.\n\nCAUSA: NÃO-DISJUNÇÃO MEIÓTICA\n→ Falha na anáfase: cromossomos/cromátides não se separam\n→ Resulta em gametas com 24 ou 22 cromossomos (em vez de 23)\n→ Fecundação produz TRISSOMIA (47) ou MONOSSOMIA (45)\n\nPOR QUE MAIS NA OVOGÊNESE?\n→ Ovócitos ficam parados em prófase I desde a vida fetal até a puberdade\n→ Depois param em metáfase II até a fecundação\n→ Exposição prolongada a fatores de risco: idade materna >40, radiação, medicamentos\n\nEXEMPLOS:\n→ SÍNDROME DE DOWN: trissomia 21 (47 cromossomos)\n→ SÍNDROME DE TURNER: monossomia X (45,X0) — única monossomia viável\n→ Não existe Y0 (inviável)\n→ Triploidia (69 cromossomos) = incompatível com a vida"},
+]},
+{title:"Sistema Articular — Ligamentos",date:"18/03/2026",ref:"Slides: Ligamentos.pptx | Sistema Articular.ppt | ⚠️ 'ADP1 foca ossos/ligamentos, não TODOS'",sections:[
+{h:"O que são Ligamentos?",b:"Ligamentos são estruturas ELÁSTICAS/SEMIFLEXÍVEIS que SUSTENTAM articulações durante movimentos, mantendo ossos no lugar.\n\n→ Articulares: mais RESISTENTES, previnem deslocamentos\n→ Viscerais: menos resistentes, sustentam órgãos (útero, ovários, intestinos, estômago)\n→ Elasticidade vem de FIBRAS ELÁSTICAS (ex: ligamento amarelo/flavo da coluna)\n→ Lesões ocorrem em movimentos bruscos/estiramentos excessivos\n→ Articulações mais afetadas: JOELHO, OMBRO e TORNOZELO"},
+{h:"Ligamentos do Joelho (⚠️ Caso clínico da prova!)",b:"O joelho é articulação SINOVIAL tipo GÍNGLIMO MODIFICADA:\n→ Permite flexão/extensão + rotação interna/externa em flexão\n\nLIGAMENTOS CRUZADOS (internos — se cruzam em X):\n→ LCA — Ligamento Cruzado Anterior\n→ LCP — Ligamento Cruzado Posterior\n→ Ficam FORA da cápsula sinovial (não imersos em líquido)\n\nLIGAMENTOS COLATERAIS (externos):\n→ LCM — Colateral Medial (lado de dentro)\n→ LCL — Colateral Lateral (lado de fora)\n\nLIGAMENTO PATELAR:\n→ Conecta patela ao fêmur/tíbia\n→ Auxilia na sustentação\n\nCASO CLÍNICO (Aula 18/03): Paciente com lesão pós-movimento brusco, dor intensa no joelho direito, dificuldade para apoiar peso, inchaço progressivo, sensação de instabilidade. Médico suspeitou lesão articular e pediu exame de imagem."},
+{h:"Ligamentos do Ombro, Tornozelo e Coluna",b:"OMBRO (glenoumeral — 4 principais):\n→ Coracoacromial (coracoide → acrômio)\n→ Acromioclavicular (acrômio → clavícula)\n→ Coracoclaviculares: trapezoide + conoide (coracoide → clavícula)\n→ Glenoumerais: superior, médio, inferior\n→ Nomenclatura baseada em posição: sup=proximal, méd=intermediário, inf=distal\n\nTORNOZELO:\n→ LATERAIS: talofibular anterior, talofibular posterior, calcaneofibular\n→ MEDIAL: DELTOIDE (o mais forte — tíbia-calcâneo-talo)\n→ Entorses laterais são mais comuns (afetam talofibulares)\n\nCOLUNA VERTEBRAL:\n→ Longitudinal ANTERIOR: face ventral da coluna\n→ Longitudinal POSTERIOR: face dorsal\n→ AMARELO / FLAVO: elástico, rico em ELASTINA (cor amarelada!)\n  Contorna cavidade medular — espessura aumentada indica inflamação\n→ Interespinhosos: entre processos espinhosos\n→ Supraespinhosos: sobre processos espinhosos\n\n⚠️ Professor mandou PESQUISAR ligamento amarelo (elastina). Pode cair!"},
+]},
+{title:"Sistema Muscular — Tipos, Classificação e Nomenclatura",date:"18/03/2026",ref:"Slides: Sistema muscular.pptx | ANATOMIA MUSCULAR.pdf | ⚠️ Tortora cap.11 para estudar",sections:[
+{h:"Tipos de Tecido Muscular",b:"O corpo tem 600-650 músculos (em pares), sendo 80-90% esqueléticos.\n\nMÚSCULO LISO:\n→ Involuntário, lento\n→ Órgãos internos: estômago, intestinos, ovários, útero\n→ SEM estrias (fibras não organizadas em sarcômeros)\n\nMÚSCULO CARDÍACO:\n→ Involuntário, rítmico e vigoroso\n→ Só no CORAÇÃO\n→ COM estrias + DISCOS INTERCALARES (exclusivos)\n\nMÚSCULO ESQUELÉTICO:\n→ Voluntário, rápido\n→ Preso a OSSOS (via tendões)\n→ COM estrias (fibras actina/miosina organizadas)\n\nTodos contraem/relaxam sob controle nervoso. Estriados (esquelético/cardíaco) têm actina/miosina organizadas para contração vigorosa. Liso = contração lenta e gradual."},
+{h:"Classificação dos Músculos Esqueléticos",b:"POR LOCALIZAÇÃO:\n→ Superficiais/cutâneos: face, pescoço, mãos, pés (logo sob a pele)\n→ Profundos/subaponeuróticos: multifídeos, rotadores da coluna (sob trapézio/latíssimo)\n\nPOR FORMA:\n→ Longos: atravessam 2-3 articulações (ex: bíceps braquial)\n→ Curtos: mãos e pés\n→ Largos: formato de cúpula/lâmina (ex: diafragma)\n\nPOR DIREÇÃO DAS FIBRAS:\n→ Paralelas/fusiformes (retas)\n→ Pennadas: uni/bi/multipennado (ex: tríceps)\n→ Circulares: orbiculares (ao redor de aberturas)\n→ Triangulares: peitoral\n→ Oblíquas: oblíquos abdominais\n\nPOR FUNÇÃO (⚠️ IMPORTANTE!):\n→ AGONISTA: o que FAZ o movimento (bíceps na flexão)\n→ ANTAGONISTA: o que OPÕE o movimento (tríceps quando bíceps flexiona)\n→ SINERGISTA: estabiliza a ARTICULAÇÃO durante o movimento\n→ FIXADOR: estabiliza a ORIGEM do músculo"},
+{h:"Anatomia e Nomenclatura",b:"ESTRUTURA DO MÚSCULO:\n→ ORIGEM = ponto FIXO de saída (não se move)\n→ VENTRE MUSCULAR = parte carnosa (onde acontece a contração)\n→ INSERÇÃO = ponto MÓVEL de chegada\n→ TENDÕES conectam o ventre muscular aos ossos\n→ APONEUROSES = tendões em formato de lâmina (ex: no abdômen)\n\nCAMADAS DE REVESTIMENTO (da menor para maior):\n→ ENDOMÍSIO: envolve cada FIBRA individual\n→ PERIMÍSIO: envolve cada FASCÍCULO (grupo de fibras)\n→ EPIMÍSIO: envolve o MÚSCULO inteiro\n→ Pense em 'boneca russa': fibra → fascículo → músculo\n\nCOMPOSIÇÃO INTERNA:\n→ Miofibrilas (actina + miosina) organizadas em sarcômeros\n→ O deslizamento actina/miosina = mecanismo da contração\n\nCRITÉRIOS DE NOMENCLATURA:\n→ Localização: tibial anterior (na frente da tíbia)\n→ Forma: deltóide (formato de delta)\n→ Função: levantador da escápula\n→ Nº de cabeças: bíceps (2), tríceps (3), quadríceps (4)"},
+{h:"⚠️ Músculos para DECORAR (professor mandou estudar)",b:"MÚSCULOS SUPERFICIAIS QUE CAEM NA PROVA:\n→ TRAPÉZIO (costas superiores, forma de trapézio)\n→ DELTÓIDE (ombro, forma de delta)\n→ PEITORAL MAIOR e MENOR (peito)\n→ BÍCEPS BRAQUIAL (frente do braço, 2 cabeças)\n→ TRÍCEPS BRAQUIAL (trás do braço, 3 cabeças)\n→ RETO ABDOMINAL (o 'tanquinho')\n→ OBLÍQUOS ABDOMINAIS (laterais do abdômen)\n→ TRANSVERSO ABDOMINAL (o mais profundo)\n→ QUADRÍCEPS (frente da coxa, 4 cabeças)\n→ GASTROCNÊMIO e SÓLEO (panturrilha)\n→ GLÚTEOS MÁXIMO e MÉDIO (nádegas)\n→ LATÍSSIMO DO DORSO (costas, o maior)\n\n⚠️ Identificar localização + origem/inserção via TABELAS DO TORTORA capítulo 11\n\n⚠️ Professor disse: 'Sexta-feira terá atividade de identificação de músculos (setas em imagem sem nomes, sem pontuação).'"},
+]},
+{title:"Integração Endócrina — Hormônios no Osso e Músculo ⚠️ INTEGRADOR ADP1",date:"10/03/2026",ref:"Bioquímica Aula 10/03 + Intro Sist. Endócrino.pptx + Tireóide e Paratireóide.pptx",sections:[
+{h:"⚠️ Por que este tema é CRUCIAL",b:"A ADP1 pede especificamente para RELACIONAR a influência dos hormônios nos sistemas esquelético, muscular e articular. Exemplos citados:\n→ Crescimento dos ossos\n→ Ganho de massa muscular\n→ Perda de massa muscular\n\nEste é o TÓPICO INTEGRADOR que conecta Anatofisiologia com Bioquímica. Se cair um caso clínico na discursiva, provavelmente envolve hormônios + ossos + músculos."},
+{h:"Hormônios no Crescimento e Manutenção Óssea",b:"GH (HORMÔNIO DO CRESCIMENTO):\n→ Produzido pela adenohipófise\n→ Estimula condrócitos e cartilagem\n→ Promove ossificação endocondral e remodelação\n→ Deficiência = NANISMO HIPOFISÁRIO (baixa estatura + atraso ósseo)\n→ Excesso na infância = gigantismo | na vida adulta = acromegalia\n\nVITAMINA D:\n→ Produzida na pele a partir de colesterol via luz UV solar\n→ Ação: AUMENTA absorção intestinal e renal de cálcio e fosfato\n→ Resultado: mais Ca/fosfato disponível para ARMAZENAR no osso\n→ Deficiência:\n  → RAQUITISMO (crianças) — ossos não mineralizam adequadamente\n  → OSTEOMALÁCIA (adultos) — ossos amolecem\n  → Ativa PTH como compensação → degrada osso!\n\nPTH (PARATORMÔNIO):\n→ Das glândulas paratireoides\n→ Ativado quando CÁLCIO SANGUÍNEO CAI\n→ Ação: estimula OSTEOCLASTOS (via sistema RANK)\n→ Osteoclastos degradam osso → liberam Ca pro sangue\n→ Também: ↑ reabsorção renal de Ca, ↑ absorção intestinal\n→ PTH hiperativado em falta de Vit D → osteoporose secundária\n\nCALCITONINA:\n→ Da tireoide\n→ Faz o OPOSTO do PTH = é o 'FREIO'\n→ INIBE osteoclastos → DEPOSITA Ca no osso\n→ Reduz hipercalcemia sanguínea\n\nESTRADIOL:\n→ Principal protetor ósseo em AMBOS OS SEXOS (!)\n→ Reduz osteoclastos + aumenta osteoblastos\n→ Na MENOPAUSA: queda drástica → perda óssea intensa nos primeiros 2-5 anos → OSTEOPOROSE\n→ Reposição hormonal pode mitigar\n\nPICO DE MASSA ÓSSEA: entre 20-30 anos. Depois = declínio progressivo."},
+{h:"Hormônios no Ganho e Perda de Massa Muscular",b:"ANABÓLICOS (constroem massa):\n→ TESTOSTERONA: estimula síntese proteica muscular → hipertrofia\n→ GH: promove crescimento muscular + reparo\n→ INSULINA: facilita captação de glicose e aminoácidos pelo músculo\n  → Músculo precisa de substrato para construir proteínas\n→ IGF-1 (fator de crescimento semelhante à insulina): mediador do GH\n\nCATABÓLICOS (destroem massa):\n→ CORTISOL (em excesso): hormônio do estresse\n  → Estimula PROTEÓLISE (quebra de proteínas musculares)\n  → Libera aminoácidos como substrato energético\n  → Síndrome de Cushing: face arredondada + atrofia muscular + adiposidade\n→ T3/T4 (hormônios tireoidianos em excesso):\n  → Hipertireoidismo → catabolismo muscular\n  → Paciente emagrece incluindo massa muscular\n\nAplicação clínica: paciente internado muito tempo → cortisol alto pelo estresse → perde massa muscular → dificuldade de recuperação → fisioterapia precoce é essencial."},
+]},
+],
+bioq:[
+{title:"Estados Metabólicos — Jejum vs Alimentado",date:"24/02 e 03/03/2026",ref:"⚠️ Professor: 'Vias metabólicas = MUITO IMPORTANTE para prova'",sections:[
+{h:"O Grande Princípio",b:"Seu corpo está SEMPRE alternando entre dois estados:\n\n🟢 ALIMENTADO (acabou de comer)\n→ Hormônio dominante: INSULINA (células β do pâncreas)\n→ Tendência: ARMAZENAR tudo que entrou\n→ Vias ativadas:\n  • Glicogênese: guarda glicose como glicogênio (fígado/músculo)\n  • Lipogênese: guarda excesso como gordura (tecido adiposo/fígado)\n  • Síntese proteica: constrói proteínas com aminoácidos\n\n🔴 JEJUM (horas sem comer)\n→ Hormônio dominante: GLUCAGON (células α do pâncreas)\n→ Tendência: MOBILIZAR as reservas\n→ Vias ativadas:\n  • Glicogenólise: quebra glicogênio → glicose\n  • Lipólise: quebra gordura → ácidos graxos + glicerol\n  • Proteólise: quebra proteínas → aminoácidos (SÓ EM ÚLTIMO CASO!)\n\n⚠️ ORDEM DE DEPLEÇÃO EM JEJUM:\n1º Glicogênio (esgota em 10-12h) — acesso RÁPIDO\n2º Gordura (acessa após 18-24h) — MUITO ATP\n3º Proteína (ÚLTIMA OPÇÃO) — NÃO tem reserva dedicada!\n→ Usar proteína = perder funções estruturais/enzimáticas"},
+{h:"Transportadores de Glicose (GLUTs)",b:"A glicose não entra sozinha nas células — precisa de TRANSPORTADORES:\n\nGLUT1 → Basal (todas as células — sempre ativo)\nGLUT2 → Fígado (alta capacidade, bidirecional)\nGLUT3 → Neurônios (cérebro é PRIORIDADE — não depende de insulina)\nGLUT4 → Músculo e adiposo (depende de INSULINA para ir à membrana!)\n\n⚠️ DIABETES TIPO 2:\n→ Resistência à insulina → GLUT4 NÃO transloca para a membrana\n→ Músculo e adiposo NÃO captam glicose\n→ Glicose fica PRESA no sangue = HIPERGLICEMIA\n→ Glucagon continua ativo agravando (fígado libera mais glicose)\n\nPor isso o diabético tem glicemia alta mas as CÉLULAS estão 'famintas'."},
+{h:"Macromoléculas — Visão Geral",b:"CARBOIDRATOS (fonte rápida de energia):\n→ Monossacarídeos: glicose, frutose (aldoses/cetoses)\n→ Dissacarídeos: maltose (2 glicoses), sacarose (glicose + frutose)\n→ Polissacarídeos: GLICOGÊNIO (homopolímero de glicose, ramificado)\n→ 32 ATP/glicose aeróbica | Funções: energia, proteção (parede celular), sinalização (glicoproteínas)\n\nLIPÍDIOS (energia mais eficiente):\n→ Hidrofóbicos | Ácidos graxos: saturados (retos) vs insaturados (dobrados = fluidez)\n→ Triacilglicerol = armazenamento (glicerol + 3 ác. graxos)\n→ Fosfolipídios = bicamada da membrana\n→ Colesterol = fluidez da membrana\n→ Geram 4-5x MAIS ATP que carboidratos!\n\nPROTEÍNAS (multifuncionais):\n→ 20 aminoácidos (centro quiral com radical variável)\n→ Estruturas: 1ª (sequência) → 2ª (hélices) → 3ª (3D) → 4ª (subunidades)\n→ Funções: enzimática, estrutural (colágeno), transporte (hemoglobina), defesa (anticorpos), contrátil (actina/miosina), hormonal (insulina)\n→ NÃO têm função de armazenamento!"},
+]},
+{title:"Vias Metabólicas — O Caminho da Energia ⚠️",date:"03/03 e 24/03/2026",ref:"ED Bioquímica ADP1 — 20 questões oficiais | Lehninger — Princípios de Bioquímica",sections:[
+{h:"Etapa 1 — Glicólise (citoplasma)",b:"A PRIMEIRA etapa de toda oxidação de glicose. Acontece em TODAS as células.\n\nGlicose → 2 Piruvatos + 2 ATP (saldo) + 2 NADH\n\n→ Local: CITOPLASMA (não precisa de mitocôndria)\n→ Funciona com ou sem O₂ (aeróbica ou anaeróbica)\n→ Gasta 2 ATP no início, produz 4 = SALDO de 2 ATP\n→ Os 2 NADH carregam elétrons para a cadeia (se tiver O₂)\n→ Os 2 piruvatos seguem para o Krebs (se tiver O₂) ou fermentação (sem O₂)\n\n⚠️ NAD⁺ livre recebe elétrons → vira NADH (carregado)\nSem NAD⁺ disponível, a glicólise PARA → por isso a fermentação regenera NAD⁺"},
+{h:"Etapa 2 — Ciclo de Krebs (mitocôndria)",b:"Piruvato vira ACETIL-CoA (perde 1 CO₂) e entra no ciclo.\n\nPor glicose produz: 6 NADH + 2 FADH2 + 4 CO₂ + 2 GTP\n\nCO₂ que você EXPIRA = prova de que oxidou eficientemente! (não é suor)\n\n⚠️ ACETIL-CoA é a 'MOEDA UNIVERSAL':\n→ Vem de CARBOIDRATOS (via piruvato)\n→ Vem de GORDURAS (via β-oxidação)\n→ Vem de AMINOÁCIDOS (após remoção do grupo amino)\nTodos convergem para o mesmo ciclo!\n\nOs NADH e FADH2 produzidos são 'cheques' que serão 'descontados' na cadeia respiratória."},
+{h:"Etapa 3 — Cadeia Respiratória (membrana mitocondrial)",b:"Aqui acontece a MAIOR PRODUÇÃO de ATP do corpo inteiro.\n\n1. NADH entrega elétrons ao COMPLEXO I\n2. FADH2 entrega ao COMPLEXO II\n3. Elétrons passam pelos Complexos I → II → III → IV\n4. A cada passagem, bombeiam H⁺ (prótons) para o espaço intermembranar\n5. Cria-se um GRADIENTE eletroquímico (força próton-motriz)\n6. H⁺ retornam pela ATP SINTASE (turbina molecular que GIRA!)\n7. A rotação fosforila: ADP + Pi → ATP\n\n⚠️ OXIGÊNIO é o ACEPTOR FINAL de elétrons no Complexo IV\n→ O₂ + elétrons + H⁺ → H₂O\n→ SEM O₂ = cadeia PARA = Krebs PARA = o corpo perde 90% da capacidade de gerar ATP\n→ É por isso que sem oxigênio morremos em minutos"},
+{h:"Saldos Energéticos — TABELA PARA DECORAR",b:"╔══════════════════════╦═══════════╦════════════╗\n║ Via                  ║ ATP       ║ Condição   ║\n╠══════════════════════╬═══════════╬════════════╣\n║ Aeróbico completo    ║ ~30-32    ║ Com O₂     ║\n║ Anaeróbico (ferm.)   ║ 2 apenas  ║ Sem O₂     ║\n║ β-oxidação palmitato ║ ~106      ║ Com O₂     ║\n╚══════════════════════╩═══════════╩════════════╝\n\nPor que a diferença é tão grande?\n→ Aeróbico usa glicólise + Krebs + cadeia = todas as etapas\n→ Anaeróbico usa SÓ glicólise = só 2 ATP + lactato\n→ β-oxidação corta ácidos graxos em muitos Acetil-CoA + NADH/FADH2 extras\n\n⚠️ O CORAÇÃO usa 90% ácidos graxos pela EFICIÊNCIA máxima (precisa funcionar 24h)"},
+{h:"Vias Complementares Essenciais",b:"FERMENTAÇÃO LÁTICA (sem O₂, no citoplasma):\n→ Piruvato + NADH → LACTATO + NAD⁺\n→ POR QUE EXISTE? Para regenerar NAD⁺ e a glicólise poder CONTINUAR\n→ Rápida mas INEFICIENTE (só 2 ATP)\n→ Exercício intenso → acúmulo de lactato → fadiga/queimação\n→ Tumores usam preferencialmente = EFEITO WARBURG (proliferação rápida)\n\nβ-OXIDAÇÃO (mitocôndria, ESTRITAMENTE AERÓBICA):\n→ Ácido graxo cortado de 2 em 2 carbonos (como fatiar salsicha)\n→ Cada fatia = 1 Acetil-CoA + NADH + FADH2\n→ Palmitato (16C) → 8 Acetil-CoA → Krebs → ~106 ATP!\n→ É por isso que gordura é tão eficiente\n\nGLICONEOGÊNESE (fígado / córtex renal):\n→ Fabrica glicose NOVA de NÃO-carboidratos: lactato, aminoácidos, glicerol\n→ Quando? Jejum prolongado (>20h) ou exercício intenso\n→ Para quê? Suprir CÉREBRO e sangue quando glicogênio esgotou\n\nCICLO DE CORI (reciclagem!):\n→ Músculo (exercício) gera lactato → sai pelo sangue → chega no FÍGADO\n→ Fígado transforma lactato em GLICOSE (gliconeogênese)\n→ Glicose volta pelo sangue pro MÚSCULO\n→ É uma RECICLAGEM: lixo do músculo vira combustível de novo!\n\n⚠️ DIFERENÇA CRUCIAL (cai em discursiva!):\n→ Glicogênio HEPÁTICO: fígado tem GLICOSE-6-FOSFATASE → exporta glicose pro SANGUE (glicemia)\n→ Glicogênio MUSCULAR: músculo NÃO tem essa enzima → usa glicose SÓ LOCALMENTE"},
+]},
+{title:"Bioquímica da Contração Muscular",date:"24/03/2026",ref:"Slides: Contração muscular.pptx | Fisiologia muscular.pdf + Gabarito",sections:[
+{h:"Contração do Músculo Estriado — Passo a Passo",b:"Imagine o sarcômero como trilhos com 2 tipos de filamentos:\n→ ACTINA (fino) com sítios de ligação\n→ MIOSINA (grosso) com 'cabecinhas' que puxam\n\nEM REPOUSO: a TROPOMIOSINA está TAMPANDO os sítios na actina. A miosina NÃO consegue grudar.\n\nSEQUÊNCIA DA CONTRAÇÃO:\n1️⃣ Impulso nervoso chega ao músculo\n2️⃣ ACETILCOLINA é liberada na junção neuromuscular\n3️⃣ Potencial de ação percorre o SARCOLEMA (membrana muscular)\n4️⃣ Entra nos TÚBULOS T (invaginações da membrana)\n5️⃣ Túbulos T 'avisam' o RETÍCULO SARCOPLASMÁTICO\n6️⃣ Retículo libera ENORMES quantidades de Ca²⁺\n7️⃣ Ca²⁺ se liga à TROPONINA → muda sua conformação\n8️⃣ Troponina PUXA a TROPOMIOSINA → sítios na actina ficam EXPOSTOS\n9️⃣ Cabeça da MIOSINA liga na actina → puxa → filamentos DESLIZAM → músculo ENCURTA\n   → Gasta 1 ATP aqui!\n🔟 Para RELAXAR: bomba SERCA recolhe Ca²⁺ de volta ao retículo\n   → Gasta mais 1 ATP aqui!\n\n⚠️ GASTO DUPLO de ATP: (1) miosina puxa + (2) SERCA bombeia Ca²⁺\nPor isso exercício com carga queima tanta energia!"},
+{h:"Contração do Músculo Liso — Mecanismo Simplificado",b:"O liso é DIFERENTE do estriado — mecanismo mais simples:\n\n1️⃣ Ca²⁺ é liberado\n2️⃣ Ca²⁺ se liga à CALMODULINA (NÃO na troponina!)\n3️⃣ Complexo Ca-calmodulina ativa a MLCK (Myosin Light Chain Kinase)\n4️⃣ MLCK é uma FOSFORILASE: adiciona um fosfato à miosina\n5️⃣ MIOSINA FOSFORILADA = forma ATIVA → liga à actina → CONTRAÇÃO\n6️⃣ DESFOSFORILASE remove o fosfato → miosina inativa → RELAXAMENTO\n\n⚠️ NÃO envolve troponina nem tropomiosina!\n⚠️ Não tem o mecanismo de 'tampar e destampar' — é direto por fosforilação"},
+{h:"Conceitos de Alto Rendimento",b:"RIGOR MORTIS:\n→ Após a morte: sem ATP\n→ SERCA não funciona → Ca²⁺ fica livre no citosol\n→ Actina e miosina ficam permanentemente LIGADAS\n→ Corpo rígido na posição da morte por 12-40 horas\n→ Só cessa com início da decomposição\n\nFOSFOCREATINA:\n→ Reserva de ATP ULTRARRÁPIDO no músculo\n→ Enzima CREATINA QUINASE remove fosfato da fosfocreatina → gera ATP instantâneo\n→ Esgota em POUCOS SEGUNDOS de esforço máximo\n→ É por isso que atletas suplementam CREATINA\n\nFIBRAS MUSCULARES:\n→ Tipo I (vermelhas): ricas em MITOCÔNDRIAS → metabolismo AERÓBICO → resistência (maratonistas)\n→ Tipo II (brancas): poucas mitocôndrias → rápidas e intensas → fadigam rápido (crossfit/sprint)\n\nMETABOLISMO MUSCULAR:\n→ Glicogênio muscular = uso EXCLUSIVO local (não contribui pra glicemia)\n→ Aeróbico: Krebs + cadeia → muito ATP | Anaeróbico: fermentação → 2 ATP + lactato\n→ Oxidação de gorduras e proteínas = ESTRITAMENTE AERÓBICA\n→ Ciclo de Cori: lactato → fígado → glicose → músculo (reciclagem)"},
+]},
+{title:"Remodelação Óssea — Vias de Sinalização RANK e Wnt",date:"10/03/2026",ref:"Slides: Bioquímica Osteomineral.pdf | Bioquímica Aula 03",sections:[
+{h:"Via RANK/RANKL/OPG — Controlando os Demolidores",b:"Esta via ATIVA os OSTEOCLASTOS (demolidores):\n\n→ RANK = receptor na superfície dos PRECURSORES de osteoclastos (monócitos/macrófagos)\n→ RANKL = 'sinal de ativação' — LIGANTE produzido por OSTEOBLASTOS\n  Quando? Quando detectam necessidade (fratura, crescimento, desgaste)\n→ RANKL se liga ao RANK → precursor se diferencia em osteoclasto ATIVO\n  → Expressa enzimas degradadoras (catepsina K)\n  → Adere à superfície óssea\n  → Começa a degradar/reabsorver\n\n→ OPG (Osteoprotegerina) = 'FREIO'\n  → Também produzida por osteoblastos\n  → BLOQUEIA o RANKL (captura antes que chegue ao RANK)\n  → Sem RANKL disponível → sem osteoclastos novos → reabsorção CESSA\n\n⚠️ O OSTEOBLASTO é o GERENTE: decide quando chamar demolidores (RANKL) e quando mandar parar (OPG)."},
+{h:"Via Wnt/β-catenina — Controlando os Construtores",b:"Esta via ATIVA os OSTEOBLASTOS (construtores):\n\n→ Diferencia células mesenquimais em osteoblastos\n→ Aumenta sobrevivência dos osteoblastos\n→ Aumenta produção de matriz\n→ Aumenta mineralização\n→ FREIA a via RANK (para de demolir, hora de construir)\n\nAs duas vias trabalham em SEQUÊNCIA:\n1. RANK primeiro (limpar osso velho)\n2. Wnt depois (construir osso novo e frear RANK)\n\nAtivas em: fraturas, puberdade, ossificação, fissuras diárias."},
+{h:"Mineralização — Como o Osso Endurece",b:"Após produzir o OSTEOIDE (matriz orgânica não mineralizada):\n\n1. Osteoblastos liberam VESÍCULAS contendo:\n   → Cálcio e fosfato\n   → Fosfatases alcalinas (geram fosfato livre)\n   → Proteínas ligadoras/transportadoras de Ca\n   → Enzimas para cristalização controlada\n\n2. Cristais de HIDROXIAPATITA se formam ENTRE as fibras colágenas\n   (não dentro delas!)\n\n3. Visíveis em microscopia como 'bolinhas' entre fibras\n\n4. Conferem RIGIDEZ ao osteoide previamente mole\n\n⚠️ Requer FOSFATO LIVRE além de cálcio dietético!\nPor isso tanto cálcio quanto fosfato são essenciais na dieta."},
+{h:"Regulação Hormonal (conecta com Anatofisio!)",b:"EQUILÍBRIO entre 3 hormônios:\n\n📈 Vitamina D → ARMAZENA Ca no osso\n→ ↑ absorção intestinal/renal de Ca e fosfato\n→ Deficiência → raquitismo/osteomalácia\n\n📉 PTH → LIBERA Ca DO osso\n→ Ativado quando Ca sanguíneo cai\n→ Estimula osteoclastos via RANK\n→ Reabsorção renal de Ca\n→ Hiperativado em falta de Vit D\n\n⛔ Calcitonina → FREIA liberação\n→ Inibe osteoclastos\n→ Deposita Ca no osso\n→ Reduz hipercalcemia\n\nEstradiol protege em AMBOS os sexos (reduz clastos, ↑ blastos).\nPico massa: 20-30 anos. Menopausa: queda → osteoporose.\nReposição Vit D + estrógenos + exercício = estratégia preventiva."},
+]},
+],
+histo:[
+{title:"Junções Celulares e Tecido Epitelial",date:"20/02/2026",ref:"Aula 01 - Histologia.pdf | ⚠️ Base para entender TODOS os tecidos",sections:[
+{h:"Junções Celulares — O Cimento dos Tecidos",b:"Sem junções, células são apenas unidades soltas — não formam tecido.\n\nJUNÇÕES CÉLULA-CÉLULA:\n\n1️⃣ ADERENTES\n→ Ligadas a ACTINA (citoesqueleto)\n→ Horizontais → conferem RIGIDEZ\n→ Essenciais em músculos e epitélios\n\n2️⃣ DESMOSSOMOS\n→ Ligados a FILAMENTOS INTERMEDIÁRIOS\n→ Mais RÍGIDOS que aderentes\n→ Resistência mecânica intensa\n→ Visualizados em microscopia eletrônica (filamentos mais grossos)\n\n3️⃣ COMUNICANTES (Gap Junctions)\n→ Permitem DIFUSÃO de íons e moléculas pequenas (Ca²⁺)\n→ Garantem SINCRONIA (ondas de cálcio entre células)\n→ Fundamentais no tecido cardíaco\n\n4️⃣ OCLUDENTES (Tight Junctions)\n→ SELAM espaços entre células em epitélios\n→ Impedem entrada de matriz extracelular\n→ Comuns em intestino (barreira contra bactérias)\n\nJUNÇÕES CÉLULA-MATRIZ:\n\n5️⃣ HEMIDESMOSSOMOS\n→ Filamentos intermediários → ligam à LÂMINA BASAL\n→ Ancoram o tecido à matriz extracelular\n→ Fundamental para nutrição (nutrientes, íons)\n\n⚠️ Diferença-chave:\nDesmossomo = célula-CÉLULA | Hemidesmossomo = célula-MATRIZ"},
+{h:"Tecido Epitelial — O Revestimento do Corpo",b:"Primeiro tecido que estuda em Histologia — reveste TUDO.\n\nCARACTERÍSTICAS:\n→ Células JUSTAPOSTAS (encostadas, pouco espaço)\n→ Pouca ou nenhuma MATRIZ EXTRACELULAR\n→ ⚠️ AVASCULAR — sem vasos! Nutrição por DIFUSÃO da lâmina basal\n→ Alta proliferação mitótica (renova constantemente)\n→ Funções: proteção (pele), absorção (intestino), trocas gasosas (pulmão), sensorial\n\nCLASSIFICAÇÃO POR CAMADAS:\n→ SIMPLES: 1 camada (TODAS tocam a lâmina basal)\n→ ESTRATIFICADO: múltiplas camadas (só a BASAL toca a lâmina)\n→ PSEUDOESTRATIFICADO: TODAS tocam a lâmina, mas núcleos em alturas diferentes → PARECE estratificado\n\nCLASSIFICAÇÃO POR FORMA:\n→ PAVIMENTOSO: achatadas como ladrilhos (capilares, glomérulo)\n→ CÚBICO: formato quadrado (túbulos renais)\n→ PRISMÁTICO/CILÍNDRICO: células altas (intestino, pulmão ciliado)\n→ TRANSICIONAL: mudam de forma (bexiga)\n\nNOME COMPLETO:\n'Tecido epitelial de revestimento [camada] [forma]'\nEx: 'Tec. epitelial de revestimento simples prismático ciliado com células caliciformes'\n\nNo ESTRATIFICADO: nomeia pela camada de CIMA (apical)\nEx: pele = 'estratificado pavimentoso queratinizado'\n\nEPITELIAL GLANDULAR:\n→ Formado por invaginação do epitélio de revestimento\n→ ENDÓCRINO: secreção no SANGUE, SEM ductos (tireoide, paratireoide, adrenais)\n→ EXÓCRINO: secreção pra FORA via DUCTOS (sebáceas, salivares, lacrimais)"},
+{h:"Tecido Conjuntivo — A Base de Sustentação",b:"CARACTERÍSTICAS:\n→ Rico em MATRIZ EXTRACELULAR (água, proteínas, carboidratos, fibras)\n→ VASCULARIZADO (diferente do epitelial!)\n→ Fica ABAIXO do epitelial\n→ Funções: sustentação, preenchimento, ligação entre tecidos\n\nSUBDIVISÕES:\n→ PROPRIAMENTE DITO:\n  • Frouxo: preenchimento, poucos colágenos (mucosas)\n  • Denso modelado: fibras organizadas (tendões)\n  • Denso não modelado: fibras em várias direções\n\n→ ESPECIALIZADO:\n  • Adiposo: vacúolas lipídicas (armazena gordura)\n  • Cartilaginoso: matriz com gel (amortecimento)\n  • Ósseo: matriz calcificada (rigidez)\n  • Sanguíneo: plasma + células (hemácias, leucócitos)\n\nCÉLULAS:\n→ Fibroblastos: alongados, PRODUZEM fibras (colágeno, elastina, reticulares)\n→ Fibrocitos: maduros (menos ativos)\n\nFIBRAS:\n→ COLÁGENO: resistência (rosa em lâminas)\n→ ELÁSTICAS: elastina (retorno à forma)\n→ RETICULARES: sistema linfático"},
+]},
+{title:"Cartilagem — Os 3 Tipos e Suas Diferenças",date:"27/02/2026",ref:"⚠️ Perguntas respondidas em aula = alto rendimento | Histologia 1B Aula 02.pdf",sections:[
+{h:"Características Gerais da Cartilagem",b:"Absorve impacto nas articulações, facilita deslizamento, dá flexibilidade (orelha).\n\n⚠️ AVASCULAR — nutrição APENAS por difusão do pericôndrio → REGENERAÇÃO LIMITADA!\nCom a idade: perda de condroblastos → enrijecimento → desgaste sem reposição → dificuldade motora em idosos.\n\nMATRIZ: substância fundamental (ácido hialurônico + proteoglicanos + GAGs) = GEL\n→ Equilibra fluidez e rigidez\n→ Fibras de colágeno e elastina variam por tipo"},
+{h:"Células do Tecido Cartilaginoso",b:"CONDROBLASTOS (jovens, ativos):\n→ Derivam de mesenquimais via fibroblastos do pericôndrio\n→ Ficam na PERIFERIA (perto do pericôndrio)\n→ Formato ACHATADO com prolongamentos para trocas\n→ No ÁPICE da atividade: SECRETAM matriz extracelular\n→ Linha temporal: mesenquimal → fibroblasto → condroblasto → condrócito\n\nCONDRÓCITOS (maduros):\n→ Formados quando a matriz engloba o condroblasto em uma LACUNA\n→ Ficam no CENTRO (arredondados)\n→ INATIVOS na secreção de matriz nova\n→ Mas fazem MITOSE dentro da lacuna → formam GRUPOS ISÓGENOS (2, 4, 8, até 32 células)"},
+{h:"Pericôndrio e Crescimento",b:"PERICÔNDRIO:\n→ Tecido conjuntivo denso rico em colágeno (rosa na histologia)\n→ NUTRE a cartilagem avascular por difusão\n→ Vasos sanguíneos e linfáticos\n→ Fibroblastos do pericôndrio diferenciam-se em condroblastos\n→ ⚠️ AUSENTE na cartilagem FIBROSA (nutrida por conjuntivo adjacente)\n\nCRESCIMENTO INTERSTICIAL (por dentro):\n→ Condrócitos multiplicam-se DENTRO das lacunas (mitose)\n→ Formam grupos isógenos → tecido expande internamente\n→ Dominante no FETO e crescimento longitudinal ósseo\n\nCRESCIMENTO APOSICIONAL (por fora):\n→ Condroblastos do pericôndrio secretam matriz nas BORDAS\n→ Adiciona camadas externas\n→ Eficiente no feto mas INEFICIENTE em adultos\n→ (perda de capacidade de diferenciação com a idade)"},
+{h:"3 Tipos de Cartilagem — Tabela Comparativa",b:"╔════════════╦═════════════════════╦═══════════╦══════════════════════╗\n║ Tipo       ║ Fibras              ║ Pericônd. ║ Localização          ║\n╠════════════╬═════════════════════╬═══════════╬══════════════════════╣\n║ HIALINA    ║ Colágeno II         ║ SIM       ║ Articulações,        ║\n║ (+ comum)  ║ (invisível histol.) ║           ║ costelas, nariz,     ║\n║            ║                     ║           ║ traqueia, esq. fetal ║\n╠════════════╬═════════════════════╬═══════════╬══════════════════════╣\n║ ELÁSTICA   ║ Colágeno II +       ║ SIM       ║ Orelha (pavilhão),   ║\n║            ║ FIBRAS ELÁSTICAS    ║           ║ epiglote, laringe,   ║\n║            ║ (visíveis! roxo)    ║           ║ nariz externo        ║\n╠════════════╬═════════════════════╬═══════════╬══════════════════════╣\n║ FIBROSA    ║ Colágeno I + II     ║ NÃO!      ║ Discos intervert.,   ║\n║            ║ (fibras marcadas)   ║           ║ meniscos, inserções  ║\n║            ║                     ║           ║ tendões/ligamentos   ║\n╚════════════╩═════════════════════╩═══════════╩══════════════════════╝\n\nDICAS HISTOLÓGICAS:\n→ Hialina: matriz homogênea, sem fibras visíveis, pericôndrio rosa\n→ Elástica: fibras elásticas NÍTIDAS (roxo/escuro), condroblastos achatados\n→ Fibrosa: matriz escassa, células em FILAS alongadas\n\n⚠️ CONFIRMADO EM AULA (perguntas dos alunos):\n→ 'Célula que produz matriz cartilaginosa = CONDROBLASTO'\n→ 'Crescimento intersticial = multiplicação DENTRO das lacunas'\n→ 'Cartilagem avascular = SEM regeneração em desgastes'\n→ 'Elástica encontrada em orelha e epiglote'\n→ 'Fibrosa NÃO tem pericôndrio'\n→ 'Hialina reveste superfícies articulares'\n→ 'Fibrosa entre discos vertebrais por rigidez/resistência a peso'"},
+]},
+],
+embrio:[
+{title:"Gametogênese — Formação dos Gametas",date:"23/02 e 26/02/2026",ref:"Slides: CONCEPÇÃO E FORMAÇÃO DO SER HUMANO I.pptx | gametogenese_Espermatogênese.pdf | gametogenese_Ovogênese.pdf",sections:[
+{h:"Conceitos Base",b:"MEIOSE vs MITOSE:\n→ MITOSE: preserva 46 cromossomos (células somáticas) → regeneração, crescimento\n→ MEIOSE: reducional → 23 cromossomos (gametas) → restaura 46 no zigoto\n→ Meiose I = reducional (46 → 23) | Meiose II = equacional (mantém 23)\n\nFertilidade:\n→ Mulher: fértil 1 dia por ciclo (ovulação)\n→ Homem: contínuo desde puberdade por décadas"},
+{h:"Espermatogênese (contínua desde puberdade)",b:"Local: TÚBULOS SEMINÍFEROS dos testículos\n\nCONTROLE HORMONAL:\n→ GnRH (hipotálamo) estimula hipófise → FSH e LH\n→ LH → Células de LEYDIG (intersticiais) → TESTOSTERONA\n→ FSH + testosterona → Células de SERTOLI → sustentam espermatogênese\n\nETAPAS:\n1. Espermatogônias tipo A → multiplicam por MITOSE (período germinativo)\n2. Tipo B → crescem → Espermatócitos PRIMÁRIOS (2N)\n3. Meiose I (reducional) → Espermatócitos SECUNDÁRIOS (N)\n4. Meiose II → ESPERMÁTIDES (N)\n5. ESPERMIOGÊNESE → diferencia em 4 ESPERMATOZOIDES haploides\n\nMORFOLOGIA:\n→ Cabeça: ACROSSOMO (enzimas para penetrar o óvulo)\n→ Peça intermediária: MITOCÔNDRIAS (energia para nadar)\n→ Cauda: FLAGELO (propulsão)\n\nSão imaturos ao sair → migram ao EPIDÍDIMO (10-15 dias) para MATURAÇÃO e ganho de MOTILIDADE.\n\nFEEDBACK NEGATIVO: testosterona + inibina inibem GnRH/FSH/LH\n⚠️ Esteroides exógenos causam ATROFIA testicular (inibem eixo) → precisa de TPC"},
+{h:"Ovogênese (cíclica, 1 gameta viável)",b:"INÍCIO: na VIDA INTRAUTERINA!\n→ Ovogônias → mitose → Ovócitos PRIMÁRIOS\n→ Entram em meiose I → PARAM em PRÓFASE I (alto cAMP)\n→ Ficam parados desde a vida fetal ATÉ A PUBERDADE\n→ Começam com milhões de folículos → só 500 mil na puberdade\n\nNA PUBERDADE: FSH/LH reativam\n→ Ovócito I → completa Meiose I → Ovócito SECUNDÁRIO (grande, com citoplasma) + 1º GLÓBULO POLAR (pequeno, degenera)\n→ Ovócito II PARA em METÁFASE II\n→ Só completa meiose II se for FECUNDADO!\n→ Espermatozoide ativa MPF → completa → ÓVULO maduro + 2º glóbulo polar\n\nRESULTADO FINAL:\n→ 1 gameta VIÁVEL (óvulo com citoplasma preservado)\n→ 3 glóbulos polares (descartados)\n→ Processo DESIGUAL — citoplasma concentrado em 1 célula\n\nCOMPARAÇÃO:\n→ Espermatogênese: 4 gametas viáveis, contínua\n→ Ovogênese: 1 gameta viável, cíclica mensal até menopausa (45-50 anos)"},
+{h:"Espermograma — O Exame de Fertilidade Masculina",b:"Avalia a capacidade reprodutiva do homem:\n\n→ Concentração: >15-20 milhões/mL = normal\n→ Motilidade: PROGRESSIVA é o que importa (não apenas se mexe)\n→ Morfologia: formato normal da cabeça/peça/cauda\n\n⚠️ MOTILIDADE > CONCENTRAÇÃO para fertilidade\n→ Astenozoospermia: movimento CIRCULAR (não progride) → não chega ao ovócito\n\nCaso clínico da aula: homem 27 anos com espermograma normal em concentração mas motilidade circular → dificuldade de engravidar a parceira."},
+]},
+{title:"Ciclo Menstrual, Fecundação e Determinação Sexual",date:"02/03 a 05/03/2026",ref:"⚠️ Professora: 'Prova focará em hormônios por fase, não em nomes exatos das fases' | Fisiologia Ciclo Menstrual StatPearls.pdf",sections:[
+{h:"Ciclo Menstrual — 28 Dias",b:"O ciclo começa no 1º dia da MENSTRUAÇÃO.\n\n🔵 FASE FOLICULAR (dias 1-14):\n→ Menstruação = feedback para hipófise\n→ GnRH → FSH + LH (baixos) → amadurecem folículos\n→ Folículos → produzem ESTROGÊNIO\n→ Estrogênio → espessa ENDOMÉTRIO (fase proliferativa)\n→ Inicialmente: estrogênio faz feedback NEGATIVO (controla FSH/LH)\n\n🟡 OVULAÇÃO (dia ~14):\n→ Após 14 dias: estrogênio faz feedback POSITIVO\n→ PICO DE LH (10 vezes maior!)\n→ LH rompe o folículo → libera OVÓCITO II\n→ Dura ~1 dia | Ovócito viável por ~24 horas\n→ Sinais: muco cervical CLARO/ELÁSTICO (estrogênio), +0,5°C temperatura basal (progesterona)\n\n🟠 FASE LÚTEA (dias 14-28):\n→ Folículo remanescente vira CORPO LÚTEO\n→ Corpo lúteo → secreta PROGESTERONA (principal!) + estrogênio\n→ Progesterona → mantém endométrio SECRETOR (preparado para implantação)\n→ Progesterona → inibe FSH/LH (feedback negativo)\n\n🔴 SEM FECUNDAÇÃO:\n→ Corpo lúteo REGRIDE → vira corpo albicans\n→ Progesterona e estrogênio CAEM\n→ Endométrio descama → MENSTRUAÇÃO → reinício\n\n🟢 COM GRAVIDEZ:\n→ hCG mantém o corpo lúteo ativo\n→ Progesterona + estrogênio ficam ALTOS e CONSTANTES\n→ Sem menstruação → sem ciclo"},
+{h:"Anticoncepcionais — Como Funcionam",b:"MECANISMO:\n→ Estrogênio + progesterona exógenos → INIBEM GnRH/FSH/LH\n→ Sem FSH/LH → folículo NÃO amadurece → SEM OVULAÇÃO\n\nTIPOS:\n→ Pílulas diárias (combinadas ou só progesterona)\n→ Injeções trimestrais (dose maior para durar 3 meses)\n→ Emenda de cartelas → suprime menstruação\n\n⚠️ LACTANTES: usar só PROGESTERONA (estrogênio seca glândulas mamárias)\n⚠️ Nenhum método é 100% eficaz\n⚠️ Após uso prolongado (ex: 10 anos), corpo pode demorar a readaptar"},
+{h:"Fecundação — Da Capacitação à Implantação",b:"PRÉ-REQUISITOS:\n→ Tubas uterinas viáveis\n→ Ovulação (ovócito II em metáfase II)\n→ 200-400 espermatozoides chegam às tubas (de 200-600 milhões ejaculados)\n→ Muco cervical ovulatório promove CAPACITAÇÃO\n\nCAPACITAÇÃO ESPERMÁTICA:\n→ Remoção de glicoproteínas da membrana\n→ Hiperativação do flagelo\n→ Aumento de AMPc, queda de pH\n\nREAÇÃO ACROSSÔMICA:\n→ Enzimas do acrossomo degradam ZONA PELÚCIDA (ligação à ZP3)\n\nBLOQUEIO DE POLISPERMIA:\n→ Grânulos corticais liberam Ca²⁺\n→ Modificam zona pelúcida → impedem entrada de 2º espermatozoide\n\nDESENVOLVIMENTO:\n→ ZIGOTO (46 cromossomos: 23 pai + 23 mãe)\n→ Clivagens sucessivas\n→ MÓRULA (16-32 células em 2-3 dias)\n→ BLASTOCISTO (implanta em 5-6 dias no endométrio)\n→ TROFOBLASTO invade endométrio → futura PLACENTA\n→ MASSA CELULAR INTERNA → futuro EMBRIÃO\n→ hCG positivo em teste ~2 semanas após atraso"},
+{h:"Determinação Sexual",b:"SEXO definido na FECUNDAÇÃO:\n→ Espermatozoide X → XX → MULHER\n→ Espermatozoide Y → XY → HOMEM\n\nGônadas INDIFERENCIADAS até 5-6ª semana.\n\nMASCULINO:\n→ Gene SRY (cromossomo Y) expresso na 7ª SEMANA\n→ Produz FDT (Fator Determinante Testicular)\n→ → TESTÍCULOS se formam\n→ Ductos mesonéfricos de WOLFF persistem (epidídimo, ducto deferente, vesículas seminais, próstata)\n→ Ductos paramesonéfricos de MÜLLER REGREDEM\n\nFEMININO:\n→ AUSÊNCIA de SRY/FDT (8-9ª semana)\n→ → OVÁRIOS se formam\n→ Ductos de MÜLLER persistem (tubas, útero, vagina superior)\n→ Ductos de WOLFF regredem\n\nGenitália externa visível em ultrassom: 12-16ª semana\nTestículos descem para escroto: 7-9 meses de gestação\n\n⚠️ Período embrionário (até 8ª semana) = CRÍTICO para teratogênicos causando malformações congênitas"},
+]},
+],
+semio:[
+{title:"MBE, Ética, Relação Médico-Paciente, Anamnese e Exame Físico",date:"25/02 a 20/03/2026",ref:"Slides semiologia Google | Manual MBE Dr. Alencar | Habilidades Médicas.pdf",sections:[
+{h:"Medicina Baseada em Evidências (MBE)",b:"TRÍADE: melhor EVIDÊNCIA + EXPERIÊNCIA clínica + VALORES do paciente\n\nSistemas de pensamento:\n→ SISTEMA 1: rápido, intuitivo, reconhecimento de padrões (Gestalt)\n  Ex: ver herpes zoster em faixa dolorosa em idoso\n→ SISTEMA 2: lento, analítico, hipotético-dedutivo\n  Ex: listar diagnósticos diferenciais em caso complexo\n\nVIÉSES a evitar:\n→ ANCORAGEM: fixar na 1ª hipótese e direcionar tudo para ela\n→ DISPONIBILIDADE: supervalorizar o que estudou recentemente\n→ FECHAMENTO PREMATURO: parar de investigar cedo demais\n→ CORRELAÇÃO ≠ CAUSALIDADE (post hoc ergo propter hoc)\n\nHierarquia: Ensaios randomizados > Coortes > Caso-controle > Série de casos\nPirâmide fluida (Murad): flexibilidade para doenças raras\nIceberg (Subbiah): 80% = real-world evidence, IA, wearables"},
+{h:"Ética e Bioética — 4 Princípios",b:"BENEFICÊNCIA → promover o BEM, maximizar benefícios\n→ Ex: tratar a dor do paciente oncológico\n\nNÃO-MALEFICÊNCIA → primum non nocere (primeiro, não fazer mal)\n→ Duplo efeito: colaterais previstos OK se benefício > dano\n→ Ex: morfina em terminal causa depressão respiratória, mas alivia dor\n\nAUTONOMIA → paciente decide sobre seu corpo SE consciente\n→ Rompe o paternalismo (protagonista = paciente)\n→ Soft paternalismo em emergências/Alzheimer\n→ Consentimento informado materializa autonomia\n\nJUSTIÇA / EQUIDADE → tratar desiguais de forma desigual\n→ Ex: triagem PS → atropelado > resfriado\n→ Distribuição equitativa de recursos\n\nRegras:\n→ Distanásia (prolongar sofrimento fútil) = ERRADA\n→ Ortotanásia (conforto/finitude) = CORRETA\n→ Eutanásia = PROIBIDA no Brasil\n→ Vedado compartilhar casos/fotos em grupos"},
+{h:"Relação Médico-Paciente",b:"3 MODELOS (Robert Witt):\n→ PATERNALISTA: médico-pai, ignora autonomia/cultura → EVITAR\n→ TECNICISTA: eletricista do corpo, ignora contexto → EVITAR\n→ CONTRATUALISTA: decisão COMPARTILHADA, aliança terapêutica → IDEAL\n\nPSICODINÂMICA:\n→ TRANSFERÊNCIA: paciente projeta sentimentos passados no médico\n  (voz, aparência, aroma podem gerar confiança ou rejeição instantânea)\n→ CONTRATRANSFERÊNCIA: médico projeta no paciente\n  Reconhecer para não agir impulsivamente\n\nPaciente hostil: projeta revolta contra a DOENÇA, não contra você\nPaciente Google/TikTok: validar dados trazidos → aliança\nComunicação más notícias: Protocolo SPIKES\n  (Setting, Perception, Invitation, Knowledge, Emotions, Strategy)\n\nSíndrome de Takotsubo: infarto-like por estresse emocional → IC aguda"},
+{h:"Anamnese — 80-85% do Diagnóstico",b:"Anamnese = trazer de volta à memória TUDO sobre o paciente\nÉ o passo MAIS IMPORTANTE da medicina\n\nHDA (História da Doença Atual):\n→ LOCALIZAÇÃO: onde dói/sente?\n→ CRONOLOGIA: quando começou? Piorou/melhorou/estável?\n→ QUANTIDADE/QUALIDADE: dor 10/10, pulsátil vs lancinante\n→ SINTOMAS ASSOCIADOS: outros sintomas junto\n→ FATORES MELHORA/PIORA: o que alivia/agrava?\n→ TRATAMENTOS PRÉVIOS: já tomou algo? Funcionou?\n→ EXAMES REALIZADOS: resultados anteriores?\n→ ESTADO ATUAL: como está agora?\n\nREVISÃO DE SISTEMAS (crânio-caudal):\n→ Rede de segurança para sintomas ESQUECIDOS\n→ Ex: paciente pós-trauma lombar esquece incontinência urinária\n\nANTECEDENTES PESSOAIS:\n→ Fisiológico: nascimento, desenvolvimento, puberdade\n→ Patológico: doenças, cirurgias, internações, alergias, medicações\n\nANTECEDENTES FAMILIARES:\n→ 1º grau (pais/irmãos/filhos/avós): HTA, DM, AVC, cânceres\n\nHÁBITOS/SOCIAL:\n→ Tabagismo (inclui vape!), álcool, drogas, alimentação\n→ Moradia (saneamento), renda, escolaridade, profissão\n→ Contexto sexual (preservativo, PrEP/PEP)"},
+{h:"Exame Físico e Ectoscopia",b:"4 TÉCNICAS FUNDAMENTAIS:\n\n👁️ INSPEÇÃO: visual, desde o 1º contato\n→ Frontal + tangencial (detecta elevações sutis)\n→ Extensores visuais: oftalmoscópio, otoscópio, dermatoscópio, lanterna\n→ Máxima: 'Mais erros por não OLHAR do que por não saber'\n\n✋ PALPAÇÃO: superficial (tato) + profunda (pressão)\n→ Aquecer mãos antes!\n→ Região DOLOROSA por último (senão paciente contrai)\n→ Polpas digitais para dor localizada\n→ Vitropressão: diferenciar equimose (não some) de eritema (some)\n\n🥁 PERCUSSÃO: dígito-digital (dois golpes rápidos)\n→ MACIÇO: órgão sólido (fígado, ossos)\n→ CLARO PULMONAR: tórax aerado normal\n→ TIMPÂNICO: ar (abdômen com ar, pneumotórax)\n\n👂 AUSCULTA:\n→ DIAFRAGMA: alta frequência\n→ CAMPÂNULA: baixa frequência (leve pressão!)\n→ NUNCA sobre roupa\n→ Umedecer pelos para evitar crepitação\n\n👃 OLFATO:\n→ Hálito cetônico (cetoacidose diabética)\n→ Urêmico (insuficiência renal)\n→ Fétido (coma hepático)\n→ Alcoólico (intoxicação)\n\nECTOSCOPIA PADRÃO:\n'BEG, lúcido, orientado no tempo e espaço, Glasgow 14-15, fala adequada. Mucosas úmidas e coradas. Afebril ao toque. Acianótico, anictérico. Eupneico em ar ambiente.'\n\nSINAIS:\n→ Palidez cutânea-mucosa → ANEMIA (avaliar mucosa oral/palpebral, cruzes 1-4)\n→ Icterícia → ↑BILIRRUBINA (hepática, hemolítica, obstrutiva)\n→ Cianose → ↓O₂ (sistêmica: cardiopatia | periférica: frio)\n→ Febre: >37,8-38°C axilar"},
+]},
+],
+antro:[
+{title:"Epistemologia, Filosofia da Ciência e Bioética",date:"19/02 a 05/03/2026",ref:"Slides: conhecimentos gerais I.pptx | ÉTICA E BIOÉTICA - medicina.pptx | Boaventura de Sousa Santos",sections:[
+{h:"Epistemologia — Como Conhecemos?",b:"SENSO COMUM:\n→ Opiniões baseadas em tradições, costumes, experiência cotidiana\n→ Função prática: organizar o dia a dia\n→ Adesão sem reflexão ('porque sempre foi assim')\n→ NÃO serve como critério científico\n→ Útil como PONTO DE PARTIDA para pesquisa, nunca ponto de chegada\n\nCIÊNCIA:\n→ Modelo REVISÁVEL e FALSEÁVEL (Karl Popper)\n→ Revoluciona por processo CUMULATIVO (Thomas Kuhn)\n→ Não é opinião, moda ou achismo\n→ Modo 2: transdisciplinar, focado em aplicação (MBE)\n\nCRITÉRIOS DE DEMARCAÇÃO:\n→ Testabilidade (pode ser testado?)\n→ Refutabilidade (pode ser provado errado?)\n→ Coerência (faz sentido interno?)\n→ Revisabilidade (pode ser atualizado?)\n\nTIPOS DE RACIOCÍNIO:\n→ DEDUÇÃO: do geral ao particular (se todos mamíferos respiram, e humano é mamífero, então...)\n→ INDUÇÃO: do particular ao geral (observei 1000 cisnes brancos, logo todos são brancos)\n→ ABDUÇÃO: melhor explicação para o observado (usado em DIAGNÓSTICO MÉDICO!)"},
+{h:"Pseudociência e Riscos Éticos",b:"Pseudociência = vieses não aprofundados apresentados como ciência\n\nEXEMPLOS CITADOS EM AULA:\n→ Nutróloga alegando que Sinfonia 40 de Mozart 'acessa áreas cerebrais' sem base\n→ TikTok promovendo progesterona, testosterona ou cúrcuma para imunidade\n→ IA treinada em populações específicas falhando em outras\n\nRISCOS:\n→ Aplicação indiscriminada sem rigor\n→ Danos à saúde por tratamentos não comprovados\n→ 70% de bibliografias em projetos com IA eram INVENTADAS\n\nIA NA MEDICINA:\n→ Útil como ALIADA (auxilia diagnóstico, ECG, imagem)\n→ MAS: não determina conduta\n→ Precisa de AUDITORIA HUMANA\n→ Viés de dados: IA treinada só em pele branca falha em pele negra"},
+{h:"Correntes Éticas Aplicadas à Medicina",b:"4 correntes fundamentais que você precisa conhecer:\n\nARISTOTÉLICA:\n→ Bem COMUM, virtude, equidade\n→ 'Tratar desiguais como desiguais'\n→ Aplicação: justiça distributiva na saúde (SUS)\n\nKANTIANA:\n→ Dever UNIVERSAL, imperativo categórico\n→ 'Informar o paciente é um DEVER, independente das consequências'\n→ Aplicação: autonomia, consentimento informado\n\nUTILITARISTA:\n→ Maior BEM-ESTAR para o maior número\n→ 'Benefício precisa ser > dano'\n→ Aplicação: beneficência, triagem em emergências\n\nEXISTENCIALISTA:\n→ Liberdade e RESPONSABILIDADE individual\n→ 'Cada decisão médica carrega peso existencial'\n→ Aplicação: autonomia do paciente, escolhas de fim de vida"},
+{h:"Bioética na Prática — Documentos e Casos",b:"DOCUMENTOS FUNDAMENTAIS:\n→ CÓDIGO DE NUREMBERG: orienta pesquisas com humanos pós-WWII\n→ DECLARAÇÃO DE HELSINQUE: atualiza Nuremberg\n→ RELATÓRIO DE BELMONT: elabora princípios\n→ DECLARAÇÃO DE REUZIN: versão atualizada\n\nCASO TUSKEGEE (EUA):\n→ 2.000 homens NEGROS da periferia\n→ Infectados com SÍFILIS sem informação\n→ Receberam placebos ou tratamentos parciais\n→ Transmitiram doença a esposas e filhos → MORTES\n→ Exposto por jornalismo → desculpas governamentais\n→ Base para exigência do TCLE\n\nTCLE (Termo de Consentimento Livre e Esclarecido):\n→ Obrigatório em TODA pesquisa com humanos\n→ Participante pode DESISTIR a qualquer momento\n→ Protege tanto o pesquisador quanto o participante\n\nINTERCULTURALIDADE:\n→ Essencial na atenção primária brasileira/amazônica\n→ Ribeirinhos, indígenas: saberes tradicionais válidos\n→ Na África: pais recusavam vacinas por crença → abordagem cultural resolveu\n→ Não hierarquizar saberes: ciência organiza a academia, mas senso comum tem valor social"},
+]},
+],
+hist:[
+{title:"Da Antiguidade ao SUS — A Medicina como Ciência e Prática Social",date:"11/03 a 25/03/2026",ref:"Slides: Fatos-Historicos.pptx | Modelos-de-Atencao.pptx | O PAPEL DO MEDICO.pptx",sections:[
+{h:"Medicina Antiga",b:"EGITO:\n→ Papiro Edwin Smith (1600 a.C., cópia de 3000 a.C.)\n→ 48 casos organizados crânio-caudal\n→ Cada caso: título, exame, diagnóstico (3 categorias: trato/luto/impossível), tratamento\n→ PRIMEIRA descrição de cérebro, meninges e pulsos\n→ Médicos Swin (empíricos) vs Sekhmet (mágicos)\n→ Mumificação: preservar corpo para afterlife\n\nBABILÔNIA:\n→ Código HAMURABI (1754 a.C.) — regulava medicina!\n→ Lei 215-221: 10 siclos por salvar homem livre, 5 por escravo\n→ Corte de mãos por morte em operação\n→ Tábuas SAKIKU: 40 tábuas, 700 doenças cabeça-pés\n\nGRÉCIA:\n→ HIPÓCRATES de Cós — 'pai da medicina'\n→ Ruptura fundamental: doença NÃO é castigo divino\n→ Causas NATURAIS: dieta, ambiente, constituição física\n→ Corpus Hippocraticum: observação, ética, primum non nocere\n\nROMA:\n→ GALENO (séc. II d.C.) — dominou por 1.300 ANOS\n→ Teoria dos 4 HUMORES: sangue, fleuma, bile amarela, bile negra\n→ Cada humor ligado a órgãos e emoções\n→ Tratamentos: sangrias, purgas, dietas\n→ Baseou-se em dissecações de ANIMAIS (não humanos)\n\nCHINA: equilíbrio yin/yang (Huangdi Neijing)\nÍNDIA: Ayurveda (cosmologia, dietas, práticas corporais — holístico)"},
+{h:"Avanços Modernos",b:"ANDREAS VESALIUS: publicou De Humani Corporis Fabrica\n→ Dissecações HUMANAS reais → desafiou dogmas de Galeno\n\nWILLIAM HARVEY (1628): demonstrou CIRCULAÇÃO SANGUÍNEA contínua\n→ Coração como BOMBA → derrubou modelo de Galeno\n\nMICROSCÓPIO (1670): revelou mundo invisível\n→ Células, bactérias, estruturas teciduais\n\nPASTEUR / KOCH / LISTER: bacteriologia + assepsia\n→ Hospitais viraram centros de limpeza\n→ Médico com jaleco branco, estetoscópio, exames\n\nRELATÓRIO FLEXNER (1910):\n→ Padronizou escolas médicas com base científica (Johns Hopkins)\n→ Fechou escolas precárias\n\nMODELO BIOMÉDICO (séc. XIX-XX):\n→ Pressupostos: dualismo cartesiano (mente ≠ corpo), reducionismo (1 causa biológica), mecanicismo (corpo = máquina)\n→ LIMITAÇÃO: ignora aspectos biopsicossociais\n→ Especialização excessiva fragmenta o cuidado"},
+{h:"História da Saúde no Brasil e Criação do SUS",b:"COLONIAL: sem política de saúde\n→ Santas Casas: hospitais filantrópicos (jesuítas/Irmandades Católicas)\n→ Cuidado paliativo, sem base científica\n→ Pajés/curandeiros: medicina tradicional com plantas\n→ Saúde ELITIZADA: só nobreza e médicos de Portugal\n\n1808: família real chega → escolas médicas no RJ\n\nOSWALDO CRUZ:\n→ Vacina contra febre amarela OBRIGATÓRIA\n→ Combate à mosca transmissora\n→ Revolta da Vacina: população se revoltou por falta de compreensão\n\n1923: CAPs (Caixas de Aposentadoria e Pensões)\n→ Embrião da previdência social\n→ Empregados + empregadores contribuíam\n\n1933-66: IAPs (Institutos de Aposentadorias e Pensões)\n→ Getúlio Vargas expandiu por setor\n→ Funcionavam como planos de saúde iniciais\n\n1953: criação do Ministério da Saúde\n1966: INPS → expandiu para domésticos, autônomos, rurais\n1970s: crise no INPS (superlotação, inflação, corrupção)\n\n1978: CONFERÊNCIA DE ALMA-ATA\n→ 'Saúde como DIREITO de todos e DEVER do Estado'\n→ Meta: universalização via atenção primária\n\n1986: 8ª CONFERÊNCIA NACIONAL DE SAÚDE\n→ Democratizou políticas com participação POPULAR\n→ Tema: 'Saúde como Direito'\n→ Sérgio Arouca (Fiocruz) contribuiu\n\n1988: CONSTITUIÇÃO — Art. 196:\n'A saúde é direito de todos e dever do Estado'\n\n1990: Leis 8080 e 8142 → SUS regulamentado"},
+{h:"Princípios do SUS — DECORAR!",b:"O SUS é o MAIOR sistema público de saúde do mundo.\nGratuito, financiado por impostos.\n\n7 PRINCÍPIOS:\n\n1️⃣ UNIVERSALIDADE\n→ Atende TODOS (morador de rua, estrangeiro, sem documento)\n→ 'Pessoa sem documento atendida imediatamente'\n\n2️⃣ EQUIDADE\n→ Prioridade por RISCO, não por ordem de chegada\n→ Classificação: verde/amarelo/vermelho em emergências\n→ 'Tratar desiguais de forma desigual'\n\n3️⃣ INTEGRALIDADE\n→ Atendimento COMPLETO\n→ Ex: gestante alto risco com pré-natal + odonto + psicologia + nutrição\n\n4️⃣ DESCENTRALIZAÇÃO\n→ Municipal: atenção básica/UBS\n→ Estadual: UPAs, hospitais especializados\n→ Federal: políticas nacionais\n\n5️⃣ REGIONALIZAÇÃO\n→ Distritos atendem demandas geográficas\n→ Ex: distritos norte/sul em Manaus\n\n6️⃣ HIERARQUIZAÇÃO\n→ Porta de entrada: UBS (casos simples)\n→ Encaminhamento: especialistas → SAMU → hospitais → cirurgias/quimio\n\n7️⃣ PARTICIPAÇÃO SOCIAL\n→ Conselhos de saúde: usuários + trabalhadores + gestores\n→ Discutem demandas da população"},
+]},
+],
+};
+
+// Flashcards and Quiz data (keeping from previous version for space)
+const FLASH={anato:[{q:"3 planos de secção?",a:"Sagital (D/E)\nCoronal (ant/post)\nTransversal (sup/inf)"},{q:"Feedback Negativo vs Positivo?",a:"Negativo = OPOSTO (insulina), 90%\nPositivo = MESMA direção (parto, coagulação)"},{q:"3 células ósseas?",a:"Osteoblastos → CONSTROEM\nOsteócitos → MANTÊM (lacunas)\nOsteoclastos → DESTROEM (macrófagos)"},{q:"Ossificação Intra vs Endo?",a:"Intra: sem cartilagem → crânio\nEndo: molde cartilagem → ossos longos"},{q:"5 ligamentos do joelho?",a:"LCA + LCP (cruzados, internos)\nLCM + LCL (colaterais, externos)\nPatelar"},{q:"4 funções musculares?",a:"Agonista (faz) | Antagonista (opõe)\nSinergista (estabiliza) | Fixador (fixa)"},{q:"PTH vs Calcitonina?",a:"PTH: Ca↓ → clastos → libera Ca\nCalcitonina: FREIA → deposita Ca"}],bioq:[{q:"Saldos ATP?",a:"Aeróbico: ~32 ATP\nAnaeróbico: 2 ATP + lactato\nβ-oxidação: ~106 ATP"},{q:"Ciclo de Cori?",a:"Lactato musc → sangue → fígado\n→ gliconeogênese → glicose\n→ sangue → músculo"},{q:"Contração estriada?",a:"Impulso → ACh → Ca²⁺\n→ troponina → tropomiosina sai\n→ miosina puxa (ATP)\n→ SERCA recolhe (ATP)"},{q:"Hepático vs Muscular?",a:"Hepático: exporta pro SANGUE\nMuscular: usa LOCALMENTE"},{q:"RANK/RANKL/OPG?",a:"RANKL ativa osteoclastos\nOPG = freio (bloqueia RANKL)\nOsteoblasto é o gerente"}],histo:[{q:"3 cartilagens?",a:"Hialina: articulações (pericôndrio SIM)\nElástica: orelha (SIM)\nFibrosa: discos vertebrais (NÃO!)"},{q:"Desmossomo vs Hemi?",a:"Desmossomo: célula-CÉLULA\nHemi: célula-MATRIZ"},{q:"Grupos isógenos?",a:"Condrócitos dividindo DENTRO da lacuna\n(2, 4, 8, 32) = cresc. intersticial"}],embrio:[{q:"Fases do ciclo + hormônio?",a:"Folicular: FSH / estrogênio\nOvulatória: PICO LH (10x)\nLútea: Progesterona"},{q:"Zigoto → implantação?",a:"Mórula: 2-3 dias\nBlastocisto implanta: 5-6 dias"},{q:"Gene SRY?",a:"Cromossomo Y, 7ª semana\n→ FDT → testículos\nWolff persiste, Müller regride"}],semio:[{q:"4 princípios bioéticos?",a:"Beneficência (bem)\nNão-maleficência (não mal)\nAutonomia (paciente decide)\nJustiça (equidade)"},{q:"Anamnese = ?%",a:"80-85% do diagnóstico\nExame físico: 8-10%\nComplementares: o resto"}],antro:[{q:"4 correntes éticas?",a:"Aristotélica (equidade)\nKantiana (dever)\nUtilitarista (bem-estar)\nExistencialista (liberdade)"}],hist:[{q:"7 princípios SUS?",a:"Universalidade | Equidade | Integralidade\nDescentralização | Regionalização\nHierarquização | Participação Social"}]};
+
+const QUIZ={anato:[{q:"Plano que divide corpo em D/E:",o:["Coronal","Transversal","Sagital mediano","Axial"],a:2,e:"Sagital mediano = D/E.",r:"Aula 20/02"},{q:"Insulina ↓ glicemia = feedback:",o:["Positivo","Negativo","Voluntário","Imune"],a:1,e:"Negativo = OPOSTO ao estímulo. 90% dos casos.",r:"Aula 27/02"},{q:"Ocitocina no parto = feedback:",o:["Negativo","Positivo","Misto","Reflexo"],a:1,e:"Positivo = MESMA direção até objetivo (nasce).",r:"Aula 27/02"},{q:"Células que SINTETIZAM matriz óssea:",o:["Osteócitos","Osteoclastos","Osteoblastos","Condrócitos"],a:2,e:"Osteoblastos = jovens, constroem, periferia.",r:"Aula 04/03"},{q:"Osteoclastos originam de:",o:["Mesenquimais","Osteoblastos","Macrófagos","Fibroblastos"],a:2,e:"Macrófagos. Multinucleados. REABSORVEM.",r:"Aula 04/03"},{q:"Ossificação endocondral:",o:["Crânio","Chatos","Ossos longos","Fontanelas"],a:2,e:"Molde cartilagem substituído → longos.",r:"Aula 04/03"},{q:"Osteogênese imperfeita: defeito em:",o:["Hidroxiapatita","Colágeno tipo I","Colágeno tipo II","Elastina"],a:1,e:"Colágeno I → 'ossos de vidro'.",r:"Aula 04/03"},{q:"Hemofilia afeta mais homens porque:",o:["Autossômica","Ligada ao Y","Ligada X recessiva (1 X)","Menos plaquetas"],a:2,e:"X recessiva: 1 X → manifesta.",r:"Aula 13/03"},{q:"Down = quantos cromossomos?",o:["45","46","47","48"],a:2,e:"Trissomia 21 → 47.",r:"Aula 13/03"},{q:"Ligamentos cruzados do joelho:",o:["LCM e LCL","LCA e LCP","Patelar e deltoide","Talofibulares"],a:1,e:"LCA + LCP = cruzados INTERNOS.",r:"Aula 18/03"},{q:"Músculo que OPÕE o agonista:",o:["Sinergista","Fixador","Antagonista","Motor"],a:2,e:"Antagonista OPÕE.",r:"Aula 18/03"},{q:"PTH ativado quando Ca:",o:["Sobe","Cai","Normal","Irrelevante"],a:1,e:"Ca↓ → PTH → clastos → libera Ca.",r:"Bioq 10/03"},{q:"Estradiol protege osso em:",o:["Só mulheres","Só homens","AMBOS","Só crianças"],a:2,e:"Ambos. Menopausa → osteoporose.",r:"Bioq 10/03"},{q:"Diafragma contrai →",o:["Eleva/expiração","Desce/inspiração","Relaxa/inspiração","Sem efeito"],a:1,e:"Contrai = desce → ↑vol → inspiração.",r:"Lista Q14"}],bioq:[{q:"Alimentado: hormônio:",o:["Glucagon","Insulina","Cortisol","PTH"],a:1,e:"Insulina (cél.β). Armazena.",r:"Aula 24/02"},{q:"Saldo glicólise:",o:["4 ATP","2 ATP + 2 NADH","32 ATP","0"],a:1,e:"Gasta 2, produz 4 → saldo 2.",r:"Aula 03/03"},{q:"O₂ na cadeia:",o:["Doador","Aceptor FINAL → H₂O","Catalisador","Substrato"],a:1,e:"Sem O₂ = cadeia + Krebs PARAM.",r:"Aula 03/03"},{q:"β-oxidação palmitato:",o:["2","32","~106","4"],a:2,e:"16C → 8 AcCoA → ~106 ATP.",r:"ED Q15"},{q:"Infarto bioquimicamente:",o:["↑β-oxidação","Sem O₂ → ↓ATP → lactato → ↓pH","Krebs intensifica","Gliconeogênese"],a:1,e:"Sem O₂ → anaeróbica → acidose → lesão.",r:"ED Q8-9"},{q:"Ciclo de Cori:",o:["Glic→sangue","Lactato→fígado→glicose→musc","Ác.graxos→fígado","Prot→ATP"],a:1,e:"Recicla lactato.",r:"ED Q13"},{q:"Estriado: Ca²⁺ liga em:",o:["Calmodulina","Miosina","Troponina","Actina"],a:2,e:"Estriado=troponina. Liso=calmodulina.",r:"Aula 24/03"},{q:"Rigor mortis:",o:["Relaxam","Sem ATP → Ca²⁺ preso","Ossos","Nervos"],a:1,e:"SERCA não funciona → 12-40h.",r:"Aula 24/03"},{q:"RANKL produzido por:",o:["Clastos","Blastos","Citos","Macrófagos"],a:1,e:"Blastos = gerentes.",r:"Aula 10/03"},{q:"Hepático vs muscular:",o:["Iguais","Hep→SANGUE; musc→LOCAL","Musc exporta","Hep mais"],a:1,e:"Fígado tem glicose-6-fosfatase.",r:"ED Q16"}],histo:[{q:"Cartilagem sem pericôndrio:",o:["Hialina","Elástica","Fibrosa","Todas"],a:2,e:"Fibrosa = NÃO tem.",r:"Aula 27/02"},{q:"Disco intercalar exclusivo de:",o:["Esquelético","Liso","Cardíaco","Todos"],a:2,e:"Cardíaco.",r:"Aula 20/02"},{q:"Epitelial avascular:",o:["Poucos vasos","Sem vasos","Pequenos","Nervos"],a:1,e:"Sem vasos. Difusão.",r:"Aula 20/02"},{q:"Grupos isógenos:",o:["Osteócitos","Condrócitos em lacunas","Fibroblastos","Epiteliais"],a:1,e:"Mitose dentro lacuna.",r:"Aula 27/02"}],embrio:[{q:"Pico LH causa:",o:["Menstruação","Ovulação","Corpo lúteo só","Inibição FSH"],a:1,e:"Pico LH(10x) = ovulação dia ~14.",r:"Aula 02/03"},{q:"Ovogênese: gametas viáveis:",o:["4","3","2","1"],a:3,e:"1 viável + 3 glóbulos polares.",r:"Aula 26/02"},{q:"SRY expresso na:",o:["3ª sem","7ª sem","12ª sem","Nascimento"],a:1,e:"7ª → FDT → testículos.",r:"Aula 23/02"},{q:"Fase lútea: hormônio:",o:["FSH","LH","Estrogênio","Progesterona"],a:3,e:"Corpo lúteo → progesterona.",r:"Aula 02/03"}],semio:[{q:"Anamnese = ?%:",o:["50-60%","70-75%","80-85%","95-100%"],a:2,e:"80-85%.",r:"Aula 13/03"},{q:"Modelo IDEAL:",o:["Paternalista","Tecnicista","Contratualista","Informativo"],a:2,e:"Decisão compartilhada.",r:"Aula 26/02"},{q:"Timpânico:",o:["Sólido","Pulmão","Ar","Líquido"],a:2,e:"Ar. Maciço=sólido.",r:"Aula 20/03"}],antro:[{q:"Popper: ciência deve ser:",o:["Absoluta","Falseável","Senso comum","Autoritária"],a:1,e:"Falseabilidade = demarcação.",r:"Aula 19/02"},{q:"Tuskegee levou a:",o:["CEM","TCLE","SUS","Alma-Ata"],a:1,e:"Base para TCLE.",r:"Aula 05/03"}],hist:[{q:"Hipócrates propôs:",o:["Cirurgia","Causas naturais","Humores","Circulação"],a:1,e:"Não castigo divino. Humores=Galeno.",r:"Aula 18/03"},{q:"Princípios SUS:",o:["Universalidade/Equidade/Integralidade","Exclusividade","Seletividade","Centralização"],a:0,e:"Art. 196 CF/88.",r:"Aula 11/03"}]};
+
+const TRANS = {
+  anato: [
+    { date: "20/02/2026", title: "Conceitos Básicos de Anatomia e Fisiologia", topics: [
+      "Anatomia estuda a estrutura, localização e arquitetura dos órgãos",
+      "Fisiologia estuda o funcionamento dos órgãos",
+      "Homeostase: capacidade de manter equilíbrio interno",
+      "Posição anatômica: olhar frente, palmas frente, pés unidos",
+      "Planos de secção: sagital (D/E), coronal (ant/post), transversal (sup/inf)",
+      "Eixos: lateral (flexão/extensão), ântero-posterior (abdução/adução), longitudinal (rotação)",
+      "6 níveis de organização: químico → celular → tecidual → orgânico → sistêmico → organismo",
+      "Termos: medial/lateral, proximal/distal, superficial/profundo, intermédio",
+    ]},
+    { date: "25/02/2026", title: "Homeostase e Comunicação Celular", topics: [
+      "Feedback negativo: resposta OPOSTA ao estímulo (ex: insulina reduz glicemia) — 90% dos casos",
+      "Feedback positivo: resposta na MESMA direção (ex: ocitocina no parto, coagulação)",
+      "Corpo = 60% água: 40% LIC (intracelular) + 20% LEC (extracelular)",
+      "Comunicação celular: autócrina, parácrina, endócrina (hormônios via sangue), sináptica",
+      "⚠️ Prova: 14 questões — maioria objetiva + 3 discursivas + 1 caso clínico integrando 4 disciplinas",
+      "Foco do caso clínico: sistema esquelético",
+    ]},
+    { date: "27/02/2026", title: "Feedback — Detalhamento", topics: [
+      "Negativo é IMEDIATISTA — age e normaliza rápido",
+      "Positivo é DEMORADO — cessa só após completar o objetivo (parto, coágulo)",
+      "Todos involuntários, automáticos — controlados pelo SNA",
+      "Arco reflexo: estímulo → receptor → cérebro → resposta → órgão efetor",
+      "Referência: Tortora p.40",
+    ]},
+    { date: "04/03/2026", title: "Tecido Ósseo — Matriz, Células e Ossificação", topics: [
+      "Matriz: ~70% inorgânica (hidroxiapatita = rigidez) + ~30% orgânica (colágeno I = flexibilidade)",
+      "Osteogênese imperfeita: defeito colágeno tipo I → 'ossos de vidro'",
+      "Osteoblastos (constroem, periferia) → Osteócitos (mantêm, lacunas) → Osteoclastos (destroem, macrófagos)",
+      "Remodelação contínua: clastos degradam velho → blastos constroem novo",
+      "Ossificação intramembranosa: SEM cartilagem → crânio e chatos",
+      "Ossificação endocondral: molde cartilagem substituído → ossos longos (fêmur)",
+      "Osso compacto (Havers, diáfise) vs esponjoso (trabéculas, epífises)",
+      "Colágeno I = osso | Colágeno II = cartilagem (esclarecido em aula)",
+    ]},
+    { date: "13/03/2026", title: "Genética — Heranças e Aneuploidias", topics: [
+      "22 pares autossômicos + 1 par sexual (XX/XY)",
+      "Genótipo (genes, fixo) vs Fenótipo (expressão, variável)",
+      "Dominante: acondroplasia, neurofibromatose | Recessiva: anemia falciforme, fibrose cística",
+      "Ligada X recessiva: hemofilia, daltonismo — afeta mais HOMENS",
+      "Down = trissomia 21 (47 cromossomos) | Turner = 45,X0 (monossomia)",
+      "Causa: não-disjunção meiótica — fator de risco: idade materna > 40",
+      "⚠️ Professor: 'Não cobra Punnett em prova, foco nos padrões de herança'",
+    ]},
+    { date: "18/03/2026", title: "Ligamentos e Sistema Muscular", topics: [
+      "Joelho: LCA + LCP (cruzados, internos) | LCM + LCL (colaterais, externos) | Patelar",
+      "Ombro: coracoacromial, acromioclavicular, coracoclaviculares, glenoumerais",
+      "Tornozelo: talofibulares + calcaneofibular (laterais) | deltoide (medial)",
+      "Coluna: longitudinal ant/post | amarelo/flavo (ELASTINA!) | interespinhosos",
+      "3 tipos musculares: liso (involuntário), cardíaco (involuntário), esquelético (voluntário)",
+      "Funções: agonista (faz), antagonista (opõe), sinergista (estabiliza), fixador (fixa)",
+      "Camadas: endomísio (fibra) → perimísio (fascículo) → epimísio (músculo)",
+      "⚠️ Estudar Tortora cap.11 — identificação de músculos com setas em imagem",
+    ]},
+  ],
+  bioq: [
+    { date: "24/02/2026", title: "Introdução ao Metabolismo", topics: [
+      "Alimentado: INSULINA (cél. β) → armazena (glicogênese, lipogênese, síntese proteica)",
+      "Jejum: GLUCAGON (cél. α) → mobiliza (glicogenólise, lipólise, proteólise)",
+      "Ordem de depleção: glicogênio (10-12h) → gordura (18-24h) → proteína (última!)",
+      "GLUTs: 1 (basal), 2 (fígado), 3 (neurônios), 4 (músculo, insulina-dependente)",
+      "DM2: GLUT4 não funciona → glicose fica no sangue → hiperglicemia",
+      "Coração usa 90% ácidos graxos por eficiência energética",
+    ]},
+    { date: "03/03/2026", title: "Vias Metabólicas ⚠️ MUITO IMPORTANTE", topics: [
+      "GLICÓLISE (citoplasma): glicose → 2 piruvatos + 2 ATP + 2 NADH",
+      "KREBS (mitocôndria): Acetil-CoA → 3 NADH + 1 FADH2 + CO₂ + GTP",
+      "Acetil-CoA = 'moeda universal' — vem de carbs, gorduras E aminoácidos",
+      "CADEIA RESPIRATÓRIA: NADH/FADH2 → complexos → bombeiam H⁺ → ATP sintase → ATP",
+      "O₂ = aceptor FINAL de elétrons → sem O₂ = cadeia + Krebs PARAM",
+      "Saldos: aeróbico ~32 ATP | anaeróbico 2 ATP + lactato | β-oxidação ~106 ATP",
+      "Fermentação lática: piruvato → lactato + NAD⁺ (regenera p/ glicólise continuar)",
+      "β-oxidação: ác.graxo cortado 2 em 2 C → Acetil-CoA → ~106 ATP/palmitato",
+      "Gliconeogênese: fígado fabrica glicose nova de lactato/aminoác./glicerol (jejum > 20h)",
+      "Ciclo de Cori: lactato muscular → fígado → glicose → músculo (reciclagem!)",
+      "⚠️ CRUCIAL: hepático exporta glicose pro SANGUE | muscular usa LOCALMENTE",
+    ]},
+    { date: "10/03/2026", title: "Remodelação Óssea — Sinalização Bioquímica", topics: [
+      "Via RANK/RANKL/OPG: controla osteoclastos (demolidores)",
+      "  → RANKL (do osteoblasto) liga no RANK → ativa osteoclasto",
+      "  → OPG = 'freio' → bloqueia RANKL → para demolição",
+      "  → Osteoblasto é o GERENTE: decide RANKL (demolir) ou OPG (parar)",
+      "Via Wnt/β-catenina: ativa osteoblastos (construtores)",
+      "Mineralização: vesículas Ca/fosfato + fosfatases → cristais hidroxiapatita",
+      "PTH (Ca↓ → clastos) | Vitamina D (↑absorção Ca) | Calcitonina (freia PTH)",
+      "Estradiol: protege osso em AMBOS sexos | Pico massa: 20-30 anos",
+    ]},
+    { date: "24/03/2026", title: "Contração Muscular", topics: [
+      "ESTRIADO: ACh → Ca²⁺ libera → liga TROPONINA → tropomiosina sai → miosina puxa actina (ATP) → SERCA recolhe Ca²⁺ (ATP)",
+      "⚠️ Gasto DUPLO de ATP: puxar + bombear",
+      "LISO: Ca²⁺ → CALMODULINA → MLCK fosforila miosina → contração (SEM troponina!)",
+      "Rigor mortis: sem ATP → Ca²⁺ preso → actina/miosina grudadas → 12-40h",
+      "Fosfocreatina: ATP ultrarrápido (creatina quinase) — esgota em segundos",
+      "Fibras tipo I (vermelhas, resistência) vs tipo II (brancas, potência)",
+      "Glicogênio muscular: uso exclusivo LOCAL (sem glicose-6-fosfatase)",
+      "⚠️ Professor: 'Metabolismo mineral/endócrino NÃO cai na ADP1, só DP2/ADG'",
+    ]},
+  ],
+  histo: [
+    { date: "20/02/2026", title: "Tecidos — Junções Celulares e Epitélio", topics: [
+      "Junções aderentes: célula-célula via actina → rigidez",
+      "Desmossomos: célula-célula via filamentos intermediários → forte resistência",
+      "Hemidesmossomos: célula-MATRIZ → ancora à lâmina basal",
+      "Gap junctions: transporte Ca²⁺ → sincronia entre células",
+      "Ocludentes: selam espaços em epitélios → barreira",
+      "Epitelial: AVASCULAR, justaposto, alta mitose — nutrição por difusão",
+      "Classificação por camadas (simples/estratificado/pseudo) e forma (pavimentoso/cúbico/prismático)",
+      "Glandular: endócrino (sangue, sem ducto) vs exócrino (ductos)",
+      "Conjuntivo: VASCULARIZADO, rico em matriz — abaixo do epitelial",
+    ]},
+    { date: "27/02/2026", title: "Cartilagem ⚠️ Alto Rendimento", topics: [
+      "AVASCULAR → nutrição por difusão do pericôndrio → regeneração LIMITADA",
+      "Condroblastos (jovens, periferia) → Condrócitos (maduros, em lacunas)",
+      "Grupos isógenos: condrócitos dividindo dentro da lacuna (2, 4, 8, 32)",
+      "Crescimento: intersticial (dentro) vs aposicional (por fora, pericôndrio)",
+      "HIALINA: colágeno II, pericôndrio SIM — articulações, costelas, traqueia",
+      "ELÁSTICA: colágeno II + fibras elásticas, pericôndrio SIM — orelha, epiglote",
+      "FIBROSA: colágeno I+II, pericôndrio NÃO! — discos vertebrais, meniscos",
+      "⚠️ Confirmado: 'Condroblasto produz matriz' | 'Fibrosa NÃO tem pericôndrio'",
+    ]},
+  ],
+  embrio: [
+    { date: "23/02/2026", title: "Gametogênese — Parte 1", topics: [
+      "Meiose: reducional (46 → 23 cromossomos) para gametas",
+      "Espermatogênese: contínua desde puberdade, produz 4 gametas viáveis",
+      "Células de Sertoli: sustentam espermatogênese | Leydig: produzem testosterona",
+      "Controle: LH → Leydig (testosterona) | FSH → Sertoli",
+    ]},
+    { date: "26/02/2026", title: "Gametogênese — Parte 2", topics: [
+      "Ovogênese: inicia na vida INTRAUTERINA, cíclica, 1 gameta viável + 3 glóbulos polares",
+      "Ovócitos I parados em PRÓFASE I até puberdade",
+      "Meiose I → Ovócito II para em METÁFASE II → só completa com fecundação",
+      "Espermograma: motilidade PROGRESSIVA > concentração para fertilidade",
+    ]},
+    { date: "02/03/2026", title: "Ciclo Menstrual", topics: [
+      "Folicular (dias 1-14): FSH → folículos → estrogênio → endométrio proliferativo",
+      "Ovulatória (~dia 14): PICO LH (10x!) → ruptura folicular → ovulação",
+      "Lútea (dias 14-28): corpo lúteo → PROGESTERONA → endométrio secretor",
+      "Sem fecundação → ↓progesterona → menstruação → reinício",
+      "Anticoncepcionais: estrogênio + progesterona exógenos → inibem GnRH/FSH/LH → sem ovulação",
+      "⚠️ Professora: 'Prova focará em hormônios por fase, não nomes exatos das fases'",
+    ]},
+    { date: "05/03/2026", title: "Fecundação e Determinação Sexual", topics: [
+      "Capacitação espermática → reação acrossômica (ZP3) → bloqueio polispermia (grânulos corticais)",
+      "Zigoto → Mórula (2-3 dias) → Blastocisto (5-6 dias) → implantação no endométrio",
+      "Trofoblasto → placenta | Massa celular interna → embrião",
+      "SRY (cromossomo Y, 7ª semana) → FDT → testículos → Wolff persiste, Müller regride",
+      "Sem SRY (8-9ª semana) → ovários → Müller persiste → tubas, útero",
+      "Período embrionário (até 8ª sem) = CRÍTICO para teratogênicos",
+    ]},
+  ],
+  semio: [
+    { date: "25/02/2026", title: "MBE e Ética Médica", topics: [
+      "MBE: tríade = melhor evidência + experiência clínica + valores do paciente",
+      "Sistema 1 (rápido/intuitivo) vs Sistema 2 (lento/analítico)",
+      "Vieses: ancoragem, disponibilidade, fechamento prematuro",
+      "4 princípios bioéticos: beneficência, não-maleficência, autonomia, justiça",
+      "Distanásia (prolongar sofrimento = ERRADO) vs Ortotanásia (conforto = CERTO)",
+    ]},
+    { date: "26/02/2026", title: "Relação Médico-Paciente", topics: [
+      "Paternalista (evitar) | Tecnicista (evitar) | Contratualista (IDEAL)",
+      "Transferência: paciente projeta no médico | Contratransferência: médico projeta no paciente",
+      "Protocolo SPIKES: Setting, Perception, Invitation, Knowledge, Emotions, Strategy",
+    ]},
+    { date: "06/03/2026", title: "Biossegurança e IA na Medicina", topics: [
+      "IA como aliada no diagnóstico (ECG, imagem), MAS não determina conduta",
+      "Viés: IA treinada só em pele branca falha em pele negra",
+      "Biossegurança: EPIs, descarte correto, precaução padrão",
+    ]},
+    { date: "13/03/2026", title: "Anamnese", topics: [
+      "Anamnese = 80-85% do diagnóstico (ExFísico 8-10%, complementares o resto)",
+      "HDA: localização, cronologia, qualidade/quantidade, associados, melhora/piora, tratamentos, exames",
+      "Revisão de sistemas (crânio-caudal): rede de segurança para sintomas esquecidos",
+      "Antecedentes pessoais (doenças, cirurgias, alergias) e familiares (HTA, DM, cânceres)",
+      "Hábitos/social: tabagismo/vape, álcool, alimentação, moradia, renda",
+    ]},
+    { date: "20/03/2026", title: "Exame Físico e Ectoscopia", topics: [
+      "Inspeção: visual, desde 1º contato — 'mais erros por não OLHAR do que por não saber'",
+      "Palpação: superficial + profunda, aquecer mãos, doloroso POR ÚLTIMO",
+      "Percussão: maciço (fígado), claro pulmonar, timpânico (ar)",
+      "Ausculta: diafragma (alta freq), campânula (baixa freq, leve pressão)",
+      "Ectoscopia: 'BEG, lúcido, orientado, Glasgow 14-15, mucosas coradas, afebril, acianótico, anictérico, eupneico'",
+      "Palidez → anemia | Icterícia → ↑bilirrubina | Cianose → ↓O₂",
+    ]},
+  ],
+  antro: [
+    { date: "19/02/2026", title: "Epistemologia e Filosofia da Ciência", topics: [
+      "Senso comum: adesão sem reflexão ('porque sempre foi assim')",
+      "Ciência: falseável (Popper), cumulativa (Kuhn), revisável",
+      "Critérios de demarcação: testabilidade, refutabilidade, coerência, revisabilidade",
+      "Raciocínio: dedução (geral→particular), indução (particular→geral), abdução (melhor explicação)",
+      "Pseudociência: vieses apresentados como ciência (TikTok/hormônios sem evidência)",
+    ]},
+    { date: "26/02/2026", title: "Correntes Éticas", topics: [
+      "Aristotélica: bem comum, virtude, equidade",
+      "Kantiana: dever universal, autonomia, imperativo categórico",
+      "Utilitarista: maior bem-estar para o maior número",
+      "Existencialista: liberdade e responsabilidade individual",
+    ]},
+    { date: "05/03/2026", title: "Bioética na Prática", topics: [
+      "Documentos: Nuremberg, Helsinque, Belmont",
+      "Caso Tuskegee: 2000 homens negros infectados com sífilis sem informação → base do TCLE",
+      "TCLE: obrigatório em pesquisa, participante pode desistir a qualquer momento",
+      "Interculturalidade: essencial na Amazônia (ribeirinhos, indígenas, saberes tradicionais)",
+    ]},
+  ],
+  hist: [
+    { date: "11/03/2026", title: "Medicina Antiga — Egito, Babilônia, Grécia, Roma", topics: [
+      "Egito: Papiro Edwin Smith (1600 a.C.) — 1ª descrição de cérebro/meninges",
+      "Babilônia: Código Hamurabi (1754 a.C.) — regulava atos médicos",
+      "Grécia: HIPÓCRATES — doença = causas naturais, primum non nocere",
+      "Roma: GALENO — 4 humores por 1.300 anos (sangue, fleuma, biles)",
+      "China: yin/yang | Índia: Ayurveda",
+    ]},
+    { date: "18/03/2026", title: "Avanços Modernos e Modelo Biomédico", topics: [
+      "Vesalius: dissecações humanas → derrubou Galeno",
+      "Harvey (1628): demonstrou circulação sanguínea contínua",
+      "Microscópio (1670): revelou mundo invisível",
+      "Pasteur/Koch/Lister: bacteriologia e assepsia",
+      "Relatório Flexner (1910): padronizou escolas médicas",
+      "Modelo biomédico: reducionismo, mecanicismo — limitação: ignora biopsicossocial",
+    ]},
+    { date: "25/03/2026", title: "SUS — História e Princípios", topics: [
+      "Colonial → Santas Casas → Oswaldo Cruz (Revolta da Vacina)",
+      "CAPs (1923) → IAPs (Getúlio) → INPS (1966) → crise (1970s)",
+      "Conferência Alma-Ata (1978): 'saúde como direito de todos'",
+      "8ª Conferência Nacional (1986): participação popular",
+      "CF/88 Art.196 → SUS regulamentado: Leis 8080/8142 (1990)",
+      "7 PRINCÍPIOS: Universalidade, Equidade, Integralidade, Descentralização, Regionalização, Hierarquização, Participação Social",
+    ]},
+  ],
+};
+
+const SYS=`Você é tutor de Medicina 1º período FST Manaus 2026.1. Português, didático, conciso. Conhece todas as 7 matérias da ADP1 em profundidade. Cite aula de referência quando possível.`;
+
+function Badge({children,color}){return <span style={{display:"inline-block",padding:"2px 8px",borderRadius:4,fontSize:9,fontWeight:700,letterSpacing:.5,background:color+"18",color,textTransform:"uppercase"}}>{children}</span>}
+function Progress({v,m,color}){return <div style={{height:4,borderRadius:2,background:T.c2,overflow:"hidden"}}><div style={{height:"100%",width:`${m>0?(v/m)*100:0}%`,background:color,borderRadius:2,transition:"width .4s"}}/></div>}
+
+function Chat({color}){
+const[ms,setMs]=useState([{r:"a",t:"Olá! Sou seu tutor de Medicina. Pergunte qualquer coisa! 🩺"}]);
+const[inp,setInp]=useState("");const[ld,setLd]=useState(false);const ref=useRef(null);
+useEffect(()=>{ref.current?.scrollIntoView({behavior:"smooth"})},[ms]);
+const send=useCallback(async()=>{if(!inp.trim()||ld)return;const u=inp.trim();setInp("");setMs(p=>[...p,{r:"u",t:u}]);setLd(true);
+try{const h=ms.slice(1).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t}));
+const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:SYS,messages:[...h,{role:"user",content:u}]})});
+const d=await r.json();setMs(p=>[...p,{r:"a",t:d.content?.map(b=>b.text||"").join("\n")||"Erro."}]);}catch(e){setMs(p=>[...p,{r:"a",t:"Erro de conexão."}]);}setLd(false);},[inp,ld,ms]);
+return(<div style={{display:"flex",flexDirection:"column",height:"100%",minHeight:350}}>
+<div style={{flex:1,overflowY:"auto",padding:"8px 4px",display:"flex",flexDirection:"column",gap:8}}>
+{ms.map((m,i)=>(<div key={i} style={{alignSelf:m.r==="u"?"flex-end":"flex-start",maxWidth:"85%",padding:"10px 14px",borderRadius:m.r==="u"?"16px 16px 4px 16px":"16px 16px 16px 4px",background:m.r==="u"?color+"15":T.c3,border:`1px solid ${m.r==="u"?color+"30":T.brd}`,fontSize:12.5,lineHeight:1.7,whiteSpace:"pre-wrap"}}>{m.t}</div>))}
+{ld&&<div style={{alignSelf:"flex-start",padding:"10px 14px",borderRadius:16,background:T.c3,fontSize:12,color:T.sec}}>Pensando...</div>}
+<div ref={ref}/></div>
+<div style={{display:"flex",gap:8,paddingTop:10,borderTop:`1px solid ${T.brd}`,marginTop:8}}>
+<input value={inp} onChange={e=>setInp(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")send()}} placeholder="Pergunta..." disabled={ld}
+style={{flex:1,padding:"11px 14px",borderRadius:T.rs,border:`1.5px solid ${T.brd}`,background:T.c1,color:T.txt,fontSize:13,outline:"none"}}
+onFocus={e=>e.target.style.borderColor=color+"60"} onBlur={e=>e.target.style.borderColor=T.brd}/>
+<button onClick={send} disabled={ld||!inp.trim()} style={{padding:"11px 20px",borderRadius:T.rs,background:color,color:"#fff",border:"none",cursor:"pointer",fontSize:13,fontWeight:700,opacity:ld||!inp.trim()?.4:1}}>Enviar</button>
+</div></div>);
+}
+
+function App(){
+const[sub,setSub]=useState("anato");const[tab,setTab]=useState("study");
+const[li,setLi]=useState(0);const[fi,setFi]=useState(0);const[flip,setFlip]=useState(false);
+const[qi,setQi]=useState(0);const[sel,setSel]=useState(null);const[sc,setSc]=useState(0);const[done,setDone]=useState(false);
+const sm=SUBS.find(s=>s.id===sub);const ls=LESSONS[sub]||[];const fl=FLASH[sub]||[];const qz=QUIZ[sub]||[];const tr=TRANS[sub]||[];
+const totalQ=Object.values(QUIZ).reduce((a,b)=>a+b.length,0);
+const reset=useCallback(()=>{setQi(0);setSel(null);setSc(0);setDone(false)},[]);
+return(
+<div style={{minHeight:"100vh",background:T.bg,color:T.txt,fontFamily:"'DM Sans','SF Pro Display',system-ui,sans-serif",maxWidth:680,margin:"0 auto",padding:"0 0 30px"}}>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>{`@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.fi{animation:fadeIn .35s ease-out both}*{box-sizing:border-box;margin:0;padding:0}*::-webkit-scrollbar{width:3px}*::-webkit-scrollbar-thumb{background:${T.dim};border-radius:3px}button{transition:all .15s;cursor:pointer;font-family:inherit}button:active{transform:scale(.97)}`}</style>
+
+<div style={{padding:"16px 16px 0"}}>
+<div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
+<div><h1 style={{fontSize:20,fontWeight:800,letterSpacing:"-.5px",lineHeight:1.2}}><span>Medicina </span><span style={{color:sm.c}}>FST</span></h1>
+<p style={{fontSize:10,color:T.sec,marginTop:2}}>ADP1 2026.1 • {totalQ} questões • Tutor IA integrado</p></div>
+<div style={{width:36,height:36,borderRadius:10,background:sm.c+"15",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>{sm.ic}</div></div>
+
+{/* ── SUBJECT SELECTOR — always visible ── */}
+<div style={{display:"grid",gridTemplateColumns:"repeat(4, 1fr)",gap:6,marginBottom:12}}>
+{SUBS.slice(0,4).map(s=>{const act=sub===s.id;return(
+<button key={s.id} onClick={()=>{setSub(s.id);setTab("study");setLi(0);setFi(0);setFlip(false);reset()}}
+style={{padding:"10px 6px",borderRadius:T.rs,display:"flex",flexDirection:"column",alignItems:"center",gap:4,
+background:act?s.c+"18":T.c1,border:act?`2px solid ${s.c}60`:`2px solid ${T.brd}`,
+boxShadow:act?`0 0 12px ${s.c}20`:"none",transition:"all .2s"}}>
+<span style={{fontSize:20}}>{s.ic}</span>
+<span style={{fontSize:9,fontWeight:700,color:act?s.c:T.sec,letterSpacing:".3px",textAlign:"center",lineHeight:1.2}}>{s.n.split(" ")[0]}</span>
+</button>)})}
+</div>
+<div style={{display:"grid",gridTemplateColumns:"repeat(3, 1fr)",gap:6,marginBottom:12}}>
+{SUBS.slice(4).map(s=>{const act=sub===s.id;return(
+<button key={s.id} onClick={()=>{setSub(s.id);setTab("study");setLi(0);setFi(0);setFlip(false);reset()}}
+style={{padding:"10px 6px",borderRadius:T.rs,display:"flex",flexDirection:"column",alignItems:"center",gap:4,
+background:act?s.c+"18":T.c1,border:act?`2px solid ${s.c}60`:`2px solid ${T.brd}`,
+boxShadow:act?`0 0 12px ${s.c}20`:"none",transition:"all .2s"}}>
+<span style={{fontSize:20}}>{s.ic}</span>
+<span style={{fontSize:9,fontWeight:700,color:act?s.c:T.sec,letterSpacing:".3px",textAlign:"center",lineHeight:1.2}}>{s.n.length>12?s.n.split(" ")[0]:s.n}</span>
+</button>)})}
+</div>
+
+{/* Current subject banner */}
+<div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 14px",marginBottom:10,borderRadius:T.rs,background:`linear-gradient(135deg,${sm.c}12,${sm.c}06)`,border:`1px solid ${sm.c}25`}}>
+<span style={{fontSize:22}}>{sm.ic}</span>
+<div><p style={{fontSize:13,fontWeight:700,color:sm.c,margin:0}}>{sm.n}</p>
+<p style={{fontSize:9,color:T.sec,margin:0}}>{(LESSONS[sub]||[]).length} lições • {(QUIZ[sub]||[]).length} questões • {(FLASH[sub]||[]).length} flashcards</p></div>
+</div>
+</div>
+
+<div style={{display:"flex",gap:2,padding:"6px 16px 10px",borderBottom:`1px solid ${T.brd}`}}>
+{[{id:"study",ic:"📖",l:"Estudo",ct:ls.length},{id:"flash",ic:"🃏",l:"Flash",ct:fl.length},{id:"quiz",ic:"✍️",l:"Quiz",ct:qz.length},{id:"trans",ic:"📝",l:"Transcrição",ct:tr.length},{id:"chat",ic:"🤖",l:"Tutor IA"}].map(t=>(
+<button key={t.id} onClick={()=>{setTab(t.id);if(t.id==="flash"){setFi(0);setFlip(false)}if(t.id==="quiz")reset()}}
+style={{flex:1,padding:"9px 4px",borderRadius:T.rx,fontSize:10,fontWeight:600,border:"none",background:tab===t.id?sm.c+"12":"transparent",color:tab===t.id?sm.c:T.sec,position:"relative"}}>
+<span style={{display:"block",fontSize:14,marginBottom:2}}>{t.ic}</span>{t.l}
+{t.ct!=null&&<span style={{fontSize:8,color:T.dim,display:"block"}}>({t.ct})</span>}
+{tab===t.id&&<div style={{position:"absolute",bottom:-7,left:"25%",right:"25%",height:2,background:sm.c,borderRadius:1}}/>}
+</button>))}
+</div>
+
+<div style={{padding:"12px 16px"}}>
+
+{tab==="study"&&ls.length>0&&(<div className="fi" key={`s-${sub}`}>
+<div style={{display:"flex",gap:4,overflowX:"auto",marginBottom:14,paddingBottom:4}}>
+{ls.map((l,i)=>(<button key={i} onClick={()=>setLi(i)} style={{flex:"0 0 auto",padding:"8px 14px",borderRadius:T.rs,fontSize:11,fontWeight:li===i?700:500,background:li===i?sm.c+"12":T.c1,color:li===i?sm.c:T.sec,border:li===i?`1.5px solid ${sm.c}35`:`1.5px solid ${T.brd}`}}>{i+1}</button>))}
+</div>
+<div className="fi" key={`l-${li}`}>
+<div style={{marginBottom:14}}><div style={{display:"flex",gap:8,alignItems:"center",marginBottom:6}}><Badge color={sm.c}>{sm.tag}</Badge><span style={{fontSize:10,color:T.dim}}>📅 {ls[li].date}</span></div>
+<h2 style={{fontSize:18,fontWeight:800,lineHeight:1.3,letterSpacing:"-.3px"}}>{ls[li].title}</h2>
+<p style={{fontSize:10,color:T.sec,marginTop:4}}>{ls[li].ref}</p></div>
+{ls[li].sections.map((s,i)=>(<div key={i} style={{padding:"16px 18px",background:T.c2,borderRadius:T.rs,borderLeft:`3px solid ${sm.c}30`,marginBottom:10}}>
+<h4 style={{fontSize:13,fontWeight:700,color:sm.c,margin:"0 0 8px",letterSpacing:"-.2px"}}>{s.h}</h4>
+<div style={{fontSize:12.5,lineHeight:1.8,whiteSpace:"pre-wrap"}}>{s.b}</div></div>))}
+<div style={{display:"flex",justifyContent:"space-between",marginTop:16,alignItems:"center"}}>
+<button onClick={()=>setLi(Math.max(0,li-1))} disabled={li===0} style={{padding:"8px 18px",borderRadius:T.rs,background:T.c1,color:li===0?T.dim:T.txt,border:`1px solid ${T.brd}`,fontSize:12}}>← Anterior</button>
+<span style={{fontSize:11,color:T.sec}}>{li+1} / {ls.length}</span>
+<button onClick={()=>setLi(Math.min(ls.length-1,li+1))} disabled={li>=ls.length-1} style={{padding:"8px 18px",borderRadius:T.rs,background:li>=ls.length-1?T.c1:sm.c,color:"#fff",border:"none",fontSize:12,fontWeight:600}}>Próximo →</button>
+</div></div></div>)}
+
+{tab==="flash"&&fl.length>0&&(<div className="fi" key={`f-${sub}`} style={{maxWidth:460,margin:"0 auto"}}>
+<div style={{textAlign:"center",marginBottom:12}}><Progress v={fi+1} m={fl.length} color={sm.c}/><p style={{fontSize:10,color:T.sec,marginTop:6}}>{fi+1} de {fl.length}</p></div>
+<div onClick={()=>setFlip(!flip)} style={{perspective:1000,cursor:"pointer",marginBottom:16}}>
+<div style={{position:"relative",minHeight:200,borderRadius:T.r,transformStyle:"preserve-3d",transition:"transform .5s",transform:flip?"rotateY(180deg)":"rotateY(0)"}}>
+<div style={{position:"absolute",inset:0,backfaceVisibility:"hidden",padding:"28px 24px",borderRadius:T.r,background:`linear-gradient(135deg,${T.c1},${sm.c}08)`,border:`1.5px solid ${sm.c}25`,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+<span style={{fontSize:8,color:T.dim,textTransform:"uppercase",letterSpacing:2,marginBottom:12}}>Pergunta</span>
+<p style={{fontSize:16,fontWeight:700,textAlign:"center",lineHeight:1.6,color:sm.c}}>{fl[fi].q}</p>
+<span style={{fontSize:9,color:T.dim,marginTop:16}}>toque para ver a resposta</span></div>
+<div style={{position:"absolute",inset:0,backfaceVisibility:"hidden",transform:"rotateY(180deg)",padding:"28px 24px",borderRadius:T.r,background:`linear-gradient(135deg,${T.c1},${T.green}08)`,border:`1.5px solid ${T.green}25`,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+<span style={{fontSize:8,color:T.dim,textTransform:"uppercase",letterSpacing:2,marginBottom:12}}>Resposta</span>
+<p style={{fontSize:14,textAlign:"center",lineHeight:1.8,whiteSpace:"pre-wrap"}}>{fl[fi].a}</p>
+<span style={{fontSize:9,color:T.dim,marginTop:16}}>toque para voltar</span></div></div></div>
+<div style={{display:"flex",justifyContent:"center",gap:12}}>
+<button onClick={()=>{setFi(Math.max(0,fi-1));setFlip(false)}} style={{width:48,height:48,borderRadius:24,background:T.c1,border:`1px solid ${T.brd}`,color:T.txt,fontSize:18,display:"flex",alignItems:"center",justifyContent:"center"}}>←</button>
+<button onClick={()=>{setFi(Math.min(fl.length-1,fi+1));setFlip(false)}} style={{width:48,height:48,borderRadius:24,background:sm.c,border:"none",color:"#fff",fontSize:18,display:"flex",alignItems:"center",justifyContent:"center"}}>→</button>
+</div></div>)}
+
+{tab==="quiz"&&qz.length>0&&(<div className="fi" key={`q-${sub}`} style={{maxWidth:520,margin:"0 auto"}}>
+{done?(<div style={{textAlign:"center",padding:"40px 20px",background:T.c1,borderRadius:T.r,border:`1px solid ${T.brd}`}}>
+<div style={{fontSize:52,marginBottom:12}}>{sc>=qz.length*.7?"🎉":"📚"}</div>
+<h3 style={{fontSize:28,fontWeight:800,color:sc>=qz.length*.7?T.green:T.amber}}>{sc}/{qz.length}</h3>
+<p style={{fontSize:13,color:T.sec,margin:"8px 0 20px"}}>{sc>=qz.length*.7?"Excelente!":"Revise e tente de novo."}</p>
+<button onClick={reset} style={{padding:"12px 32px",borderRadius:T.rs,background:sm.c,color:"#fff",border:"none",fontSize:14,fontWeight:700}}>Refazer</button></div>
+):(<div><div style={{marginBottom:12}}><Progress v={qi+1} m={qz.length} color={sm.c}/>
+<div style={{display:"flex",justifyContent:"space-between",marginTop:6}}><span style={{fontSize:10,color:T.sec}}>Q{qi+1}/{qz.length}</span><span style={{fontSize:10,color:T.green}}>✓ {sc}</span></div></div>
+<div style={{background:T.c1,borderRadius:T.r,padding:18,border:`1px solid ${T.brd}`}}>
+<p style={{fontSize:14,fontWeight:600,lineHeight:1.6,marginBottom:4}}>{qz[qi].q}</p>
+<p style={{fontSize:9,color:T.dim,marginBottom:14}}>📅 {qz[qi].r}</p>
+<div style={{display:"flex",flexDirection:"column",gap:8}}>
+{qz[qi].o.map((o,i)=>{const ok=qz[qi].a===i,isSel=sel===i;let bg=T.c2,bd=T.brd;
+if(sel!==null){if(ok){bg=T.green+"18";bd=T.green}else if(isSel){bg=T.red+"18";bd=T.red}}
+return(<button key={i} onClick={()=>{if(sel!==null)return;setSel(i);if(ok)setSc(s=>s+1)}}
+style={{padding:"12px 14px",borderRadius:T.rs,background:bg,border:`1.5px solid ${bd}`,color:T.txt,fontSize:12.5,textAlign:"left",display:"flex",alignItems:"flex-start",gap:8}}>
+<span style={{display:"inline-flex",width:22,height:22,borderRadius:11,background:sel!==null&&ok?T.green:T.c3,color:sel!==null&&ok?"#fff":T.sec,fontSize:10,fontWeight:700,alignItems:"center",justifyContent:"center",flexShrink:0}}>{String.fromCharCode(65+i)}</span>
+<span>{o}</span></button>)})}
+</div>
+{sel!==null&&(<div className="fi" style={{marginTop:14,padding:14,borderRadius:T.rs,background:T.bg,border:`1px solid ${T.brd}`}}>
+<p style={{fontSize:11.5,color:T.sec,lineHeight:1.7,marginBottom:10}}>💡 {qz[qi].e}</p>
+<button onClick={()=>{if(qi+1>=qz.length)setDone(true);else{setQi(q=>q+1);setSel(null)}}}
+style={{padding:"10px 24px",borderRadius:T.rs,background:sm.c,color:"#fff",border:"none",fontSize:12,fontWeight:700}}>{qi+1>=qz.length?"Ver Resultado":"Próxima →"}</button></div>)}
+</div></div>)}</div>)}
+
+{tab==="trans"&&(<div className="fi" key={`t-${sub}`}>
+  <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
+    <div style={{width:40,height:40,borderRadius:10,background:sm.c+"15",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20}}>{sm.ic}</div>
+    <div>
+      <h3 style={{fontSize:15,fontWeight:700}}>Transcrições — {sm.n}</h3>
+      <p style={{fontSize:10,color:T.sec}}>{tr.length} aulas transcritas • Organizadas por data</p>
+    </div>
+  </div>
+
+  <div style={{display:"flex",flexDirection:"column",gap:10}}>
+    {tr.map((aula, i) => (
+      <div key={i} style={{
+        background:T.c1,
+        borderRadius:T.r,
+        border:`1px solid ${T.brd}`,
+        overflow:"hidden",
+      }}>
+        {/* Date header */}
+        <div style={{
+          display:"flex",
+          alignItems:"center",
+          gap:10,
+          padding:"12px 16px",
+          background:sm.c+"08",
+          borderBottom:`1px solid ${T.brd}`,
+        }}>
+          <div style={{
+            padding:"4px 10px",
+            borderRadius:6,
+            background:sm.c+"18",
+            fontSize:11,
+            fontWeight:700,
+            color:sm.c,
+            whiteSpace:"nowrap",
+          }}>
+            📅 {aula.date}
+          </div>
+          <div style={{flex:1}}>
+            <p style={{fontSize:13,fontWeight:700,color:T.txt,margin:0}}>{aula.title}</p>
+          </div>
+        </div>
+
+        {/* Topics list */}
+        <div style={{padding:"14px 16px"}}>
+          <div style={{display:"flex",flexDirection:"column",gap:8}}>
+            {aula.topics.map((topic, j) => {
+              const isWarning = topic.startsWith("⚠️");
+              const isIndented = topic.startsWith("  →");
+              return (
+                <div key={j} style={{
+                  display:"flex",
+                  gap:8,
+                  alignItems:"flex-start",
+                  paddingLeft: isIndented ? 16 : 0,
+                }}>
+                  <span style={{
+                    flexShrink:0,
+                    width:6,
+                    height:6,
+                    borderRadius:3,
+                    marginTop:6,
+                    background: isWarning ? T.amber : isIndented ? sm.c+"40" : sm.c,
+                  }}/>
+                  <p style={{
+                    fontSize:12,
+                    lineHeight:1.7,
+                    color: isWarning ? T.amber : T.txt,
+                    fontWeight: isWarning ? 600 : 400,
+                    margin:0,
+                  }}>
+                    {topic}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>)}
+
+{tab==="chat"&&(<div className="fi">
+<div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,padding:"12px 14px",background:T.c1,borderRadius:T.r,border:`1px solid ${T.brd}`}}>
+<div style={{width:38,height:38,borderRadius:19,background:`linear-gradient(135deg,${sm.c}30,${T.accent}30)`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>🤖</div>
+<div><h3 style={{fontSize:13,fontWeight:700,color:sm.c}}>Tutor IA — Tira-Dúvidas</h3><p style={{fontSize:10,color:T.sec}}>Pergunte sobre qualquer matéria</p></div></div>
+<div style={{background:T.c1,borderRadius:T.r,padding:14,border:`1px solid ${T.brd}`}}><Chat color={sm.c}/></div></div>)}
+</div>
+
+<div style={{textAlign:"center",padding:"20px 16px 0",borderTop:`1px solid ${T.brd}`,marginTop:20}}>
+<p style={{fontSize:9,color:T.dim}}>FST Medicina 2026.1 • {totalQ} questões referenciadas • 7 matérias</p>
+<p style={{fontSize:8,color:T.dim,marginTop:2}}>108p transcrições + 130 arquivos • Henrique Sant'Ana</p></div>
+</div>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
